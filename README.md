@@ -1,2 +1,53 @@
-# professional-learning
-Professional learning content delivery platform.
+
+# Professional Learning
+---
+
+## Requirements
+
+Before setting up the project, make sure you have the following installed on your machine:
+
+- **Ruby**: Version `3.2.4`
+- **Rails**: Version `8.0.0`
+- **MySQL**: Version `9.0.1`
+
+---
+
+## Setup Instructions
+
+1. **Clone the Repository**  
+   Clone the repository and navigate to the project directory:
+   ```bash
+   git clone git@github.com:vitalsource/professional-learning.git
+   cd professional-learning
+   ```
+
+2. **Install Dependencies**  
+   Use Bundler to install the required Ruby gems:
+   ```bash
+   bundle install
+   ```
+3. **Database Configuration**  
+   The `config/database.yml` file uses environment variables for credentials. Ensure your `.env` file is correctly set up before running database-related commands.
+
+4. **Set Up Environment Variables**  
+   Create a `.env` file in the root directory and add your database credentials:
+   ```
+   DB_USERNAME=<your_database_username>
+   DB_PASSWORD=<your_database_password>
+   ```
+
+5. **Set Up the Database**  
+   Create and migrate the database:
+   ```bash
+   rails db:create
+   rails db:migrate
+   ```
+
+6. **Run the Application**  
+   Start the Rails server:
+   ```bash
+   bin/dev
+   ```
+---
+
+

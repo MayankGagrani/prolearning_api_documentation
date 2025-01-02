@@ -64,6 +64,7 @@ group :development, :test do
   gem 'dotenv-rails'
   gem 'pry'
   gem 'pry-nav'
+  gem 'rspec-rails'
 end
 
 group :development do
@@ -74,4 +75,7 @@ end
 group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   gem "capybara"
+  gem 'factory_bot_rails'
+  gem 'faker'
+  gem 'simplecov'
 end

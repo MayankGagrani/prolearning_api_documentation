@@ -43,3 +43,4 @@
 .byebug_history
 .idea
 .tool-versions
+/coverage/

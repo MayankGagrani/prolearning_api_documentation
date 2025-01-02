@@ -5,4 +5,18 @@ Rails.application.routes.draw do
   # Can be used by load balancers and uptime monitors to verify that the app is live.
   get "up" => "rails/health#show", as: :rails_health_check
   root 'home#index'
+
+  namespace :api do
+    namespace :v1 do
+      resources :books, param: :vbid, only: [:index, :show] do
+        collection do
+          get :search, to: 'books#search', as: :search_books
+          get :library, to: 'books#library', as: :library_books
+        end
+      end
+
+      get 'books/:vbid/content', to: 'books#fetch_content_metadata', as: :fetch_content_metadata
+      get 'books/:oid/:cid/protected/*file', to: 'books#fetch_protected_file', as: :fetch_protected_file
+    end
+  end
 end
