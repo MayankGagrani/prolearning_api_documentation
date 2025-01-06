@@ -25,8 +25,6 @@
 # be configured to provide at least as many connections as the number of
 # threads. This includes Active Record's `pool` parameter in `database.yml`.
 
-stdout_redirect nil, nil, true
-
 # Ensure logs from Rails are sent to STDOUT
 require_relative 'environment'
 Rails.logger = ActiveSupport::Logger.new($stdout)
