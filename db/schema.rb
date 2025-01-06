@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_01_01_081403) do
+ActiveRecord::Schema[8.0].define(version: 2025_01_06_075803) do
   create_table "books", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "vbid", null: false
     t.string "title"
@@ -19,5 +19,16 @@ ActiveRecord::Schema[8.0].define(version: 2025_01_01_081403) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["vbid"], name: "index_books_on_vbid", unique: true
+  end
+
+  create_table "users", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+    t.string "guid", null: false
+    t.string "email", null: false
+    t.string "first_name"
+    t.string "last_name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["email"], name: "index_users_on_email", unique: true
+    t.index ["guid"], name: "index_users_on_guid", unique: true
   end
 end
