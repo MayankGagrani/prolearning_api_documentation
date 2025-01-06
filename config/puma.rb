@@ -24,6 +24,15 @@
 # Any libraries that use a connection pool or another resource pool should
 # be configured to provide at least as many connections as the number of
 # threads. This includes Active Record's `pool` parameter in `database.yml`.
+
+stdout_redirect nil, nil, true
+
+# Ensure logs from Rails are sent to STDOUT
+require_relative 'environment'
+Rails.logger = ActiveSupport::Logger.new($stdout)
+Rails.logger.level = Logger::DEBUG
+Rails.application.config.logger = Rails.logger
+
 threads_count = ENV.fetch("RAILS_MAX_THREADS", 3)
 threads threads_count, threads_count
 
