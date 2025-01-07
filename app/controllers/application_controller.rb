@@ -1,4 +1,26 @@
 class ApplicationController < ActionController::Base
-  # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
-  allow_browser versions: :modern
+  include HttpRequestHelper
+  before_action :authenticate_request
+
+  private
+
+  def authenticate_request
+    auth_service = AuthenticationService.new(cookies)
+    result = auth_service.authenticate
+
+    if result[:error]
+      @current_user = nil
+      render_unauthorized
+    else
+      @current_user = result[:user]
+    end
+
+  rescue StandardError
+    @current_user = nil
+    render_unauthorized
+  end
+
+  def render_unauthorized
+    render json: { error: 'Not Authorized' }, status: :unauthorized
+  end
 end
