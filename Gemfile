@@ -78,4 +78,6 @@ group :test do
   gem 'factory_bot_rails'
   gem 'faker'
   gem 'simplecov'
+  gem 'webmock'
+  gem 'rails-controller-testing'
 end
