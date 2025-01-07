@@ -80,4 +80,6 @@ group :test do
   gem 'simplecov'
   gem 'webmock'
   gem 'rails-controller-testing'
+  gem 'shoulda-matchers'
+  gem 'factory_bot_rails'
 end
