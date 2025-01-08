@@ -29,3 +29,14 @@
 
 en:
   hello: "Hello world"
+  user_activities:
+    no_activity_found: "No user activity found"
+    no_progress: "No progress data available for this section"
+    invalid_content_type: "Invalid content type provided."
+    missing_content_type: "Content type is required but missing."
+    activity_refreshed: "User activity refreshed."
+  section:
+    section_not_found: "Section not found"
+  book:
+    book_not_found: "Book not found"
+    no_books_found: "No books found matching your search criteria."

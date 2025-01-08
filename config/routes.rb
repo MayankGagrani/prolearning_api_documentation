@@ -17,6 +17,14 @@ Rails.application.routes.draw do
 
       get 'books/:vbid/content', to: 'books#fetch_content_metadata', as: :fetch_content_metadata
       get 'books/:oid/:cid/protected/*file', to: 'books#fetch_protected_file', as: :fetch_protected_file
+
+      resources :user_activities, only: [:create] do
+        collection do
+          get :section_progress
+          get :book_progress
+          get :overall_progress
+        end
+      end
     end
   end
 end
