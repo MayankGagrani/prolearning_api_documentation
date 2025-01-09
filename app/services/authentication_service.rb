@@ -43,7 +43,7 @@ class AuthenticationService
   end
 
   def fetch_user_credentials(guid)
-    url = ENV['CREDENTIAL_API']
+    url = "#{ENV['VST_BASE_API']}/credentials.xml"
     headers = {
       "X-VitalSource-API-Key" => ENV['API_KEY'],
       "Content-Type" => "application/xml"

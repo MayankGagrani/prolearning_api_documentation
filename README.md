@@ -7,7 +7,7 @@
 Before setting up the project, make sure you have the following installed on your machine:
 
 - **Ruby**: Version `3.2.4`
-- **Rails**: Version `8.0.0`
+- **Rails**: Version `8.0.1`
 - **MySQL**: Version `9.0.1`
 
 ---
