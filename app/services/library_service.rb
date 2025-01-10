@@ -40,7 +40,7 @@ class LibraryService
     cached_isbns = Rails.cache.read(@license_cache_key)
     @current_last_activation_date = fetch_last_activation_date
 
-    if cached_last_activation_date.present? && cached_last_activation_date == current_last_activation_date && cached_isbns.present?
+    if cached_last_activation_date.present? && cached_last_activation_date == @current_last_activation_date && cached_isbns.present?
       cached_isbns
     else
       nil
@@ -56,7 +56,7 @@ class LibraryService
 
   # Update the cache with new activation date and fetch license data
   def update_cache(current_last_activation_date)
-    Rails.cache.delete(@last_activation_date_key)
+    Rails.cache.delete(@last_activation_date_cache_key)
     Rails.cache.delete(@license_cache_key)
     Rails.cache.write(@last_activation_date_cache_key, current_last_activation_date, expires_in: CACHE_EXPIRATION)
   end
