@@ -50,6 +50,7 @@ gem 'active_model_serializers'
 
 gem 'google-cloud-storage'
 gem 'jwt'
+gem 'redis'
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
@@ -81,5 +82,4 @@ group :test do
   gem 'webmock'
   gem 'rails-controller-testing'
   gem 'shoulda-matchers'
-  gem 'factory_bot_rails'
 end
