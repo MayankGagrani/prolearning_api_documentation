@@ -26,19 +26,19 @@ RSpec.describe GoogleCloudStorageService, type: :service do
     context 'when project ID or bucket name is missing' do
       it 'raises an error if project ID is missing' do
         allow(ENV).to receive(:[]).with('GOOGLE_CLOUD_PROJECT_ID').and_return(nil)
-        expect { GoogleCloudStorageService.new }.to raise_error("Missing Google Cloud project ID or bucket name")
+        expect { GoogleCloudStorageService.new }.to raise_error(I18n.t('gcs.missing_project_id_bucket'))
       end
 
       it 'raises an error if bucket name is missing' do
         allow(ENV).to receive(:[]).with('GOOGLE_CLOUD_BUCKET_NAME').and_return(nil)
-        expect { GoogleCloudStorageService.new }.to raise_error("Missing Google Cloud project ID or bucket name")
+        expect { GoogleCloudStorageService.new }.to raise_error(I18n.t('gcs.missing_project_id_bucket'))
       end
     end
 
     context 'when the bucket is not found' do
       it 'raises an error' do
         allow(mock_storage).to receive(:bucket).with(bucket_name).and_return(nil)
-        expect { GoogleCloudStorageService.new }.to raise_error("Bucket #{bucket_name} not found")
+        expect { GoogleCloudStorageService.new }.to raise_error(I18n.t('gcs.bucket_not_found', bucket_name: bucket_name))
       end
     end
 
@@ -67,7 +67,7 @@ RSpec.describe GoogleCloudStorageService, type: :service do
     context 'when the file does not exist' do
       it 'raises an error' do
         allow(mock_bucket).to receive(:file).with(file_path).and_return(nil)
-        expect { service.get_file_url(file_path) }.to raise_error("File not found: #{file_path}")
+        expect { service.get_file_url(file_path) }.to raise_error(I18n.t('gcs.file_not_found', file_path: file_path))
       end
     end
   end
@@ -82,7 +82,7 @@ RSpec.describe GoogleCloudStorageService, type: :service do
 
     context 'when the file exists' do
       it 'downloads the file to the specified location' do
-        expect(service.download_file(file_path, local_destination)).to eq("File downloaded to: #{local_destination}")
+        expect(service.download_file(file_path, local_destination)).to eq(I18n.t('gcs.downloaded_file_path', local_destination: local_destination))
       end
     end
 

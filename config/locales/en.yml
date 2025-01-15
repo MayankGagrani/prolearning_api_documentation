@@ -40,3 +40,8 @@ en:
   book:
     book_not_found: "Book not found"
     no_books_found: "No books found matching your search criteria."
+  gcs:
+    missing_project_id_bucket: "Missing Google Cloud project ID or bucket name"
+    bucket_not_found: "Bucket %{bucket_name} not found"
+    file_not_found: "File not found: %{file_path}"
+    downloaded_file_path: "File downloaded to: %{local_destination}"
