@@ -11,8 +11,8 @@ RSpec.describe Book, type: :model do
   describe '.create_new_books' do
     let(:new_books) do
       [
-        { vbid: '12345', title: 'Book One', author: 'Author One' },
-        { vbid: '67890', title: 'Book Two', author: 'Author Two' }
+        attributes_for(:book, vbid: '12345', title: 'Book One', author: 'Author One'),
+        attributes_for(:book, vbid: '67890', title: 'Book Two', author: 'Author Two')
       ]
     end
 

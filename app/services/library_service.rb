@@ -1,7 +1,7 @@
 class LibraryService
   include HttpRequestHelper
 
-  CACHE_EXPIRATION = 24.hours
+  CACHE_EXPIRATION = ENV.fetch('CACHE_EXPIRATION_IN_SECONDS', 24.hours.seconds).to_i
 
   def initialize(user)
     @current_user = user
