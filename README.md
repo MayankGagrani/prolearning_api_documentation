@@ -47,13 +47,13 @@ Before setting up the project, make sure you have the following installed on you
    ```bash
    mkdir -p config/ssl
    openssl genrsa -out server.key 2048
-   openssl req -new -key serverkey -out server.csr
-   openssl x509 -req -days 365 -in server.csr -signkey server_key -out server.crt
+   openssl req -new -key server.key -out server.csr
+   openssl x509 -req -days 365 -in server.csr -signkey server.key -out server.crt
    
    mkdir -p config/ssl/nginx
    openssl genrsa -out nginx.key 2048
-   openssl req -new -key nginxkey -out nginx.csr
-   openssl x509 -req -days 365 -in nginx.csr -signkey nginx_key -out nginx.crt
+   openssl req -new -key nginx.key -out nginx.csr
+   openssl x509 -req -days 365 -in nginx.csr -signkey nginx.key -out nginx.crt
    ```
 7. **Run the Application**  
    Start the Rails server:
