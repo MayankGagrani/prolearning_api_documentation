@@ -42,8 +42,20 @@ Before setting up the project, make sure you have the following installed on you
    rails db:create
    rails db:migrate
    ```
-
-6. **Run the Application**  
+6. **Set SSL and Nginx**
+   Generate SSL cert and key
+   ```bash
+   mkdir -p config/ssl
+   openssl genrsa -out server.key 2048
+   openssl req -new -key serverkey -out server.csr
+   openssl x509 -req -days 365 -in server.csr -signkey server_key -out server.crt
+   
+   mkdir -p config/ssl/nginx
+   openssl genrsa -out nginx.key 2048
+   openssl req -new -key nginxkey -out nginx.csr
+   openssl x509 -req -days 365 -in nginx.csr -signkey nginx_key -out nginx.crt
+   ```
+7. **Run the Application**  
    Start the Rails server:
    ```bash
    bin/dev
