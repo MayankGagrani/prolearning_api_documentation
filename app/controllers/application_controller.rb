@@ -1,6 +1,6 @@
 class ApplicationController < ActionController::Base
   include HttpRequestHelper
-  before_action :authenticate_request
+  # before_action :authenticate_request
 
   private
 
