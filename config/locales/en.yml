@@ -45,3 +45,7 @@ en:
     bucket_not_found: "Bucket %{bucket_name} not found"
     file_not_found: "File not found: %{file_path}"
     downloaded_file_path: "File downloaded to: %{local_destination}"
+  user:
+    invalid_credentials: "Login failed. Please check your credentials."
+    details_fetch_failed: "Failed to fetch user details: %{error}"
+    login_sucess: "Login Successfully"

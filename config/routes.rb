@@ -25,6 +25,15 @@ Rails.application.routes.draw do
           get :overall_progress
         end
       end
+
+      post 'login', to: 'users#login'
+
+      resources :users, only: [] do
+        collection do
+          get :refresh_activity, to: 'users#refresh_user_activity', as: :refresh_activity
+          get :refresh_license_cache, to: 'users#refresh_user_license_cache', as: :refresh_license_cache
+        end
+      end
     end
   end
 end
