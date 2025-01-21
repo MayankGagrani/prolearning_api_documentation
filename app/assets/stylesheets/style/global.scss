@@ -1,3 +1,6 @@
+@import "../style/theme.scss";
+
+
 
 html, body, div, span, applet, object, iframe,
 h1, h2, h3, h4, h5, h6, p, blockquote, pre,
@@ -33,5 +36,15 @@ blockquote, q {
 blockquote:before, blockquote:after,
 q:before, q:after {
   content: '';
-  content: none;
+  content: none; 
+}
+
+
+.screens-section-container {
+  padding-top: 0px;
+  padding-left: 230px;
+  height: 100vh;
+  padding-right: 0px;
+  overflow-y: auto;
+  padding-bottom: 100px;
 }

@@ -1,16 +1,15 @@
 import React from "react";
+import ReactDOM from "react-dom"; // Import ReactDOM for React 17 or earlier
+import { Provider } from "react-redux";
+import App from "./App";
+import store from "./redux/store";
 import { BrowserRouter } from "react-router-dom";
-import { createRoot } from "react-dom/client";
-// import App from "./App";
 
-const App = () => <div>Hello, React 18.3.1!</div>;
-
-const root = createRoot(document.getElementById("root"));
-root.render(
-
+ReactDOM.render(
+  <Provider store={store}>
     <BrowserRouter>
       <App />
     </BrowserRouter>
-  
+  </Provider>,
+  document.getElementById("root")
 );
-

@@ -4,4 +4,4 @@
 
 import "./react/src/components/index.jsx";
 import "./react/src/components";
-
+import "./react/src/components/App.jsx";
