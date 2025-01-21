@@ -4,6 +4,18 @@ class Book < ApplicationRecord
   has_many :users, through: :user_books
   validates :vbid, presence: true
 
+  def create_sections_from_toc(toc_data)
+    current_sections = self.sections.pluck(:toc_id)
+    toc_data.each do |data|
+      next if current_sections.include?(data[:toc_id])
+
+      self.sections.create!(
+        toc_id: data[:toc_id],
+        content_format: data[:type]
+      )
+    end
+  end
+  
   def self.create_new_books(new_books)
     Book.insert_all(new_books.map do |book_data|
       {
