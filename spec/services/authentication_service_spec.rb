@@ -70,5 +70,44 @@ RSpec.describe AuthenticationService, type: :service do
         expect(result[:error]).to eq('Unexpected error')
       end
     end
+
+    context 'when user credentials are valid' do
+      before do
+        allow(service).to receive(:make_http_request).and_return(
+          instance_double(
+            Net::HTTPResponse,
+            is_a?: true,
+            body: '<credential access-token="some-access-token" email="user@example.com"/>'
+          )
+        )
+      end
+
+      it 'parses the credentials' do
+        result = service.authenticate
+        expect(result[:user]).to eq(user)
+        expect(result[:user].access_token).to eq(user_data[:access_token])
+        expect(result[:error]).to be_nil
+      end
+    end
+
+    context 'when authentication is successful' do
+      before do
+        allow(service).to receive(:make_http_request).and_return(
+          instance_double(
+            Net::HTTPResponse,
+            is_a?: true,
+            body: '<credential access-token="some-access-token" email="test@example.com"/>'
+          )
+        )
+        allow(User).to receive(:manage_user).with(decoded_token['sub'], user_data[:email]).and_return(user)
+      end
+
+      it 'sets the access token on the user and returns the user' do
+        result = service.authenticate
+        expect(result[:user]).to eq(user)
+        expect(result[:user].access_token).to eq(user_data[:access_token])
+        expect(result[:error]).to be_nil
+      end
+    end
   end
 end
