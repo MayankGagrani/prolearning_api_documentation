@@ -49,3 +49,8 @@ en:
     invalid_credentials: "Login failed. Please check your credentials."
     details_fetch_failed: "Failed to fetch user details: %{error}"
     login_sucess: "Login Successfully"
+  licenses:
+    sample_description: "Sample description"
+    error_message: "An error occurred while processing your request."
+    no_license_found: "You don't have the license to access this book."
+    refresh_cache: "User license cache refreshed."
