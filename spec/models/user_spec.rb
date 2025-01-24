@@ -48,7 +48,7 @@ RSpec.describe User, type: :model do
 
   describe '.get_user_detail' do
     let(:user) { create(:user) }
-    let(:api_url) { "#{ENV['READ_USER_API']}#{user.guid}" }
+    let(:api_url) { "#{ENV['VST_BASE_API']}/users/#{user.guid}" }
     let(:headers) do
       {
         "X-VitalSource-API-Key" => ENV['API_KEY'],
