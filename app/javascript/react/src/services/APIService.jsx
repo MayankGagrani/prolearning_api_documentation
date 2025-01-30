@@ -1,0 +1,7 @@
+const API_BASE_URL = `${window.location.origin}/api/v1`;
+
+export const LOGIN_URL = `${API_BASE_URL}/login`;
+
+export const FETCH_USER=`${API_BASE_URL}/profile`;
+
+export const LIBRARY_URL = `${API_BASE_URL}/library`;

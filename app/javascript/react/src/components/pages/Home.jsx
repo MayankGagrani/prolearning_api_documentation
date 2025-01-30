@@ -1,9 +1,12 @@
 import React, { useEffect, useState } from "react";
+import WelcomeBanner from "../layouts/WelcomeBanner";
+import MyCertificate from "../layouts/MyCertificate";
 
 const Home = () => {
   return (
     <div className="page-container">
-      <h1>Home</h1>
+     <WelcomeBanner />
+     <MyCertificate />
     </div>
   );
 };

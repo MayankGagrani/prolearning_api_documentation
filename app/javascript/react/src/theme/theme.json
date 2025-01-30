@@ -1,0 +1,194 @@
+{
+    "themeList": {
+      "cheddar": {
+        "default": "#eb710b",
+        "dark": "#ca500f",
+        "light": "#f58525",
+        "lighter": "#fead64",
+        "lightest": "#fec491"
+      },
+      "newcheddar": {
+        "lightest": "#fead64",
+        "lighter": "#f58525",
+        "light": "#e06107",
+        "default": "#ca500f",
+        "dark": "#983600"
+      },
+      "ocean": {
+        "default": "#007fad",
+        "dark": "#005a75",
+        "light": "#0093c4",
+        "lighter": "#3bbbe3",
+        "lightest": "#eaf7fc"
+      },
+      "newocean": {
+        "lightest": "#75cfec",
+        "lighter": "#00a7db",
+        "light": "#0093c4",
+        "default": "#007fad",
+        "dark": "#005a75"
+      },
+      "raspberry": {
+        "default": "#d81e5d",
+        "dark": "#a61747",
+        "light": "#e53872",
+        "lighter": "#f57aa3",
+        "lightest": "#f8a2bf"
+      },
+      "jungle": {
+        "default": "#1a9c6e",
+        "dark": "#12694a",
+        "light": "#1fb380",
+        "lighter": "#55d5a9",
+        "lightest": "#86e0c2"
+      },
+      "newjungle": {
+        "lightest": "#86e0c2",
+        "lighter": "#24c991",
+        "light": "#1a9c6e",
+        "default": "#16825c",
+        "dark": "#0d4f38"
+      },
+      "royal": {
+        "default": "#684182",
+        "dark": "#3F284F",
+        "light": "#7A4C98",
+        "lighter": "#AB7EC9",
+        "lightest": "#C4A4D9"
+      },
+      "chegg": {
+        "default": "#EB7100",
+        "dark": "#ca500f",
+        "light": "#f58525",
+        "lighter": "#fead64",
+        "lightest": "#fedbbd"
+      },
+      "brickish": {
+        "default": "#DA1B2C",
+        "dark": "#B31522",
+        "light": "#D92F3E",
+        "lighter": "#E64956",
+        "lightest": "#F36671"
+      },
+      "macmillan": {
+        "default": "#DA1B2C",
+        "dark": "#B31522",
+        "light": "#D92F3E",
+        "lighter": "#E64956",
+        "lightest": "#F36671"
+      },
+      "brick": {
+        "lightest": "#faa094",
+        "lighter": "#fa7d6d",
+        "light": "#eb4f3b",
+        "default": "#d24634",
+        "dark": "#9e3528"
+      },
+      "magic": {
+        "lightest": "#b2bee0",
+        "lighter": "#91a3d4",
+        "light": "#7188c7",
+        "default": "#5773bf",
+        "dark": "#334a88"
+      },
+      "sangria": {
+        "lightest": "#f8a2bf",
+        "lighter": "#f57aa3",
+        "light": "#ed3e79",
+        "default": "#d81e5d",
+        "dark": "#a61747"
+      },
+      "pickle": {
+        "lightest": "#ccde87",
+        "lighter": "#a3c523",
+        "light": "#7e9e06",
+        "default": "#637d05",
+        "dark": "#415203"
+      },
+      "mist": {
+        "lightest": "#acd5dd",
+        "lighter": "#6eadba",
+        "light": "#5f96a1",
+        "default": "#4f7e87",
+        "dark": "#324e54"
+      },
+      "eggplant": {
+        "lightest": "#c4a4d9",
+        "lighter": "#b389d0",
+        "light": "#a775c9",
+        "default": "#945eb9",
+        "dark": "#5e3c75"
+      },
+      "cloud": {
+        "lightest": "#ececec",
+        "lighter": "#dadada",
+        "light": "#949494",
+        "default": "#757575",
+        "dark": "#525252"
+      },
+      "frost": {
+        "lightest": "#dfe4eb",
+        "lighter": "#c3d2d9",
+        "light": "#888c94",
+        "default": "#74777e",
+        "dark": "#46494d"
+      },
+      "red": {
+        "lightest": "#fabcc5",
+        "lighter": "#f78394",
+        "light": "#ed596f",
+        "default": "#e71d3a",
+        "dark": "#a9172c"
+      },
+      "blue": {
+        "lightest": "#bddbf4",
+        "lighter": "#84baeb",
+        "light": "#3b8fde",
+        "default": "#1176d4",
+        "dark": "#09549c"
+      },
+      "gold": {
+        "lightest": "#ffd560",
+        "lighter": "#e8b520",
+        "light": "#be8a0d",
+        "default": "#9a6f07",
+        "dark": "#715005"
+      },
+      "orange": {
+        "lightest": "#ffb55f",
+        "lighter": "#f57aa3",
+        "light": "#e65f14",
+        "default": "#d04a00",
+        "dark": "#983702"
+      },
+      "green": {
+        "lightest": "#a3d4a3",
+        "lighter": "#79c679",
+        "light": "#35a335",
+        "default": "#048a04",
+        "dark": "#015e02"
+      },
+      "purple": {
+        "lightest": "#ccbdfe",
+        "lighter": "#bca9fa",
+        "light": "#9375f2",
+        "default": "#8956f0",
+        "dark": "#532ca6"
+      },
+      "silver": {
+        "lightest": "#ececec",
+        "lighter": "#dadada",
+        "light": "#949494",
+        "default": "#757575",
+        "dark": "#525252"
+      },
+      "bookshelfjr": {
+        "lightest": "#c2b4ff",
+        "lighter": "#a793ff",
+        "light": "#866bff",
+        "default": "#6840f7",
+        "dark": "#2d04bf"
+      }
+    }
+  }
+  
