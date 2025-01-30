@@ -5,9 +5,35 @@ module Api
       before_action :set_book, only: [:show, :fetch_content_metadata]
 
       def index
-        # Code to list all books
-        books = Book.all
-        render json: books
+        begin
+          @user_licensed_books = fetch_licensed_books
+          if @current_user.user_activities.blank?
+            @books = @user_licensed_books.last(2).reverse
+          else
+            book_ids = @current_user.user_activities
+                                    .includes(section: :book)
+                                    .order('user_activities.updated_at DESC')
+                                    .map { |activity| activity.section.book_id }.uniq.first(2)
+            if book_ids.count < 2
+              if book_ids.first == @user_licensed_books.last.id
+                licensed_book_id = @user_licensed_books.second_to_last.id
+              else
+                licensed_book_id = @user_licensed_books.last.id
+              end
+              book_ids << licensed_book_id
+            end
+            @books = Book.where(id: book_ids).order(Arel.sql("FIELD(id, #{book_ids.join(',')})"))
+          end
+          if @books.present?
+            books_with_progress = calculate_progress_for_books
+            render json: books_with_progress
+          else
+            render json: [], status: :ok
+          end
+        rescue StandardError => e
+          Rails.logger.error(I18n.t('licenses.error_message') + " - #{e.message}")
+          render json: { error: I18n.t('licenses.error_message') }, status: :internal_server_error
+        end
       end
 
       def show
@@ -25,7 +51,19 @@ module Api
       end
 
       def library
-        # Code to fetch the library of books
+        begin
+          @books = fetch_licensed_books
+          if @books.present?
+            @books = @books.reverse
+            books_with_progress = calculate_progress_for_books
+            render json: books_with_progress
+          else
+            render json: [], status: :ok
+          end
+        rescue StandardError => e
+          Rails.logger.error(I18n.t('licenses.error_message') + " - #{e.message}")
+          render json: { error: I18n.t('licenses.error_message') }, status: :internal_server_error
+        end
       end
 
       def fetch_content_metadata
@@ -76,6 +114,28 @@ module Api
         toc_titles = package_json["course_details"]["toc"].map { |section| section["id"] }
         current_titles = current_sections.pluck(:toc_id)
         (toc_titles - current_titles).any?
+      end
+
+      def fetch_licensed_books
+        service = LibraryService.new(@current_user)
+        service.fetch_and_handle_books
+      end
+
+      def calculate_progress_for_books
+        section_ids_by_book = @books.map { |book| [book.id, book.section_ids] }.to_h
+        user_progress_by_section = @current_user.user_activities.where(section_id: section_ids_by_book.values.flatten)
+                                    .group(:section_id).sum(:progress_percentage)
+        @books.map do |book|
+          total_sections = section_ids_by_book[book.id].size
+          user_progress = section_ids_by_book[book.id].sum { |section_id| user_progress_by_section[section_id] || 0 }
+          completed_sections = section_ids_by_book[book.id].count { |section_id| user_progress_by_section[section_id] == 100 }
+          completed_percentage = total_sections.positive? ? (user_progress / total_sections).round : 0
+          module_complete_status = "#{completed_sections}/#{total_sections}"
+          book.attributes.merge(
+            progress_percentage: completed_percentage,
+            module_complete: module_complete_status
+          )
+        end
       end
 
       def set_book
