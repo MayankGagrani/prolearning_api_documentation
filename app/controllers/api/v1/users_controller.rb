@@ -5,7 +5,7 @@ module Api
 
       def login
         user_details = fetch_or_save_user_details(@current_user)
-        render json: { user: user_details, message: I18n.t('user.login_sucess') }, status: :ok
+        render json: { user: user_details, message: I18n.t('user.login_success') }, status: :ok
       end
 
       def refresh_user_activity

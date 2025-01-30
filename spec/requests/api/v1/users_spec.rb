@@ -27,7 +27,7 @@ RSpec.describe Api::V1::UsersController, type: :request do
           data = JSON.parse(response.body)
           expect(data['user']['first_name']).to eq('John')
           expect(data['user']['last_name']).to eq('Doe')
-          expect(data['message']).to eq(I18n.t('user.login_sucess'))
+          expect(data['message']).to eq(I18n.t('user.login_success'))
         end
       end
 
@@ -45,7 +45,7 @@ RSpec.describe Api::V1::UsersController, type: :request do
           data = JSON.parse(response.body)
           expect(data['user']['first_name']).to eq('Jane')
           expect(data['user']['last_name']).to eq('Smith')
-          expect(data['message']).to eq(I18n.t('user.login_sucess'))
+          expect(data['message']).to eq(I18n.t('user.login_success'))
         end
       end
     end
@@ -70,7 +70,7 @@ RSpec.describe Api::V1::UsersController, type: :request do
         data = JSON.parse(response.body)
         expect(data['user']['first_name']).to be_nil
         expect(data['user']['last_name']).to be_nil
-        expect(data['message']).to eq(I18n.t('user.login_sucess'))
+        expect(data['message']).to eq(I18n.t('user.login_success'))
       end
     end
   end
