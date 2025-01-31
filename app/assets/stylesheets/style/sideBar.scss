@@ -14,8 +14,12 @@
     font-weight: 400;
     color: #1c1c1c;
     background: none;
+    font-size: 14px;
+    line-height: 17px;
   }
-
+.list-group-item-action.active {
+  font-weight: bold;
+  }
   .list-group-item-action:hover,
   .list-group-item-action:focus {
     z-index: 1;
@@ -28,7 +32,7 @@
     border: none;
     display: flex;
     align-items: center;
-    padding: 21px 24px !important;
+    padding: 23px 24px !important;
   }
 
   .list-group-item + .list-group-item.active {
