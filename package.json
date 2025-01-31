@@ -7,6 +7,7 @@
     "axios": "^1.7.9",
     "bootstrap": "^5.3.3",
     "chameleonjs": "github:vitalsource/chameleon#master",
+    "dotenv": "^16.4.7",
     "esbuild": "^0.24.2",
     "esbuild-sass-plugin": "^3.3.1",
     "nodemon": "^3.1.9",
@@ -24,8 +25,8 @@
     "styled-components": "^6.1.14"
   },
   "scripts": {
-    "build": "esbuild app/javascript/application.js --bundle --sourcemap --format=esm --outdir=public/assets --loader:.scss=text --loader:.svg=file --loader:.png=file --public-path=/assets/ ",
-    "build:watch": "esbuild app/javascript/application.js --bundle --sourcemap --outdir=public/assets --loader:.scss=text --loader:.svg=file --loader:.png=file --public-path=/assets/ --watch",
+    "build": "node build.js",
+    "build:watch": "nodemon --watch app/javascript --ext js,jsx --exec 'node build.js'",
     "build:css:compile": "sass ./app/assets/stylesheets/application.scss ./app/assets/builds/application.css --no-source-map --load-path=node_modules",
     "build:css:prefix": "postcss ./app/assets/builds/application.css --use autoprefixer --output ./app/assets/builds/application.css",
     "build:css": "npm run build:css:compile && npm run build:css:prefix",
