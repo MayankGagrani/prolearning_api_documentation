@@ -8,7 +8,7 @@ RSpec.describe 'Api::V1::UserActivities', type: :request do
     allow_any_instance_of(AuthenticationService).to receive(:authenticate).and_return({ user: current_user })
   end
 
-  describe 'POST /api/v1/user_activities' do
+  describe 'POST /api/v1/user_activities for creating/updating a new user activity' do
     let(:valid_params) do
       {
         section_id: section.id,
@@ -55,11 +55,11 @@ RSpec.describe 'Api::V1::UserActivities', type: :request do
     end
   end
 
-  describe 'GET /api/v1/user_activities/section_progress' do
+  describe 'GET /api/v1/user_activities/:section_id/progress for retrieving user section progress' do
     context 'when the section exists' do
       it 'returns the progress of the section' do
         create(:user_activity, user: current_user, section: section, progress_percentage: 75)
-        get "/api/v1/user_activities/section_progress", params: { section_id: section.id }
+        get "/api/v1/user_activities/#{section.id}/progress"
         expect(response).to have_http_status(:ok)
         expect(JSON.parse(response.body)['progress_percentage']).to eq(75)
       end
@@ -67,18 +67,18 @@ RSpec.describe 'Api::V1::UserActivities', type: :request do
 
     context 'when the section does not exist' do
       it 'returns a not found error' do
-        get "/api/v1/user_activities/section_progress", params: { section_id: 999 }
+        get "/api/v1/user_activities/000/progress"
         expect(response).to have_http_status(:not_found)
         expect(JSON.parse(response.body)['error']).to eq(I18n.t('section.section_not_found'))
       end
     end
   end
 
-  describe 'GET /api/v1/user_activities/book_progress' do
+  describe 'GET /api/v1/user_activities/book_progress for retrieving user book progress' do
     context 'when the book exists' do
       it 'returns the progress of the book' do
         user_activity = create(:user_activity, user: current_user, section: section, progress_percentage: 80)
-        get "/api/v1/user_activities/book_progress", params: { vbid: book.vbid }
+        get "/api/v1/user_activities/#{book.vbid}/book_progress", params: { vbid: book.vbid }
         expect(response).to have_http_status(:ok)
         expect(JSON.parse(response.body)['progress_percentage']).to eq(80)
       end
@@ -86,18 +86,18 @@ RSpec.describe 'Api::V1::UserActivities', type: :request do
 
     context 'when the book does not exist' do
       it 'returns a not found error' do
-        get "/api/v1/user_activities/book_progress", params: { vbid: 'invalid' }
+        get "/api/v1/user_activities/invalid/book_progress"
         expect(response).to have_http_status(:not_found)
         expect(JSON.parse(response.body)['error']).to eq(I18n.t('book.book_not_found'))
       end
     end
   end
 
-  describe 'GET /api/v1/user_activities/overall_progress' do
+  describe 'GET /api/v1/user_activities/progress for retrieving overall user activity progress' do
     it 'returns the overall progress of the user' do
       current_user.books << book
       user_activity = create(:user_activity, user: current_user, section: section, progress_percentage: 85)
-      get "/api/v1/user_activities/overall_progress"
+      get "/api/v1/user_activities/progress"
       expect(response).to have_http_status(:ok)
       expect(JSON.parse(response.body)['overall_progress_percentage']).to eq(85)
     end

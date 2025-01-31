@@ -20,9 +20,9 @@ Rails.application.routes.draw do
 
       resources :user_activities, only: [:create] do
         collection do
-          get :section_progress
-          get :book_progress
-          get :overall_progress
+          get ':section_id/progress', to: 'user_activities#section_progress'
+          get ':vbid/book_progress', to: 'user_activities#book_progress'
+          get :progress, to: 'user_activities#overall_progress'
         end
       end
 
