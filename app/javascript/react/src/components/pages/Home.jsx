@@ -1,12 +1,38 @@
 import React, { useEffect, useState } from "react";
 import WelcomeBanner from "../layouts/WelcomeBanner";
-import MyCertificate from "../layouts/MyCertificate";
+import Recommended from "../layouts/Recommended";
+import NeedHelp from "../layouts/NeedHelp";
 
 const Home = () => {
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 2000);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
-    <div className="page-container">
-     <WelcomeBanner />
-     <MyCertificate />
+    <div className="page-container" data-testid="home-page">
+      {!loading ? (
+        <>
+          <WelcomeBanner />
+          <Recommended />
+          <NeedHelp />
+        </>
+      ) : (
+        <>
+          {" "}
+          <div id="staticloader">
+            <div className="circle"></div>
+            <div className="circle"></div>
+            <div className="circle"></div>
+            <div className="circle"></div>
+            <div className="circle"></div>
+          </div>
+        </>
+      )}
     </div>
   );
 };
