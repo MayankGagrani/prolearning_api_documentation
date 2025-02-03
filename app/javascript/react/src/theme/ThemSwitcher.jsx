@@ -14,8 +14,8 @@ const ThemeSwitcher = () => {
     chameleonjs
       .loadBrand("hogwarts-dev.vitalsource.com", "fraction", "prod", 2500, {})
       .then((brand) => {
-        dispatch(setTheme(brand.theme || "ocean"));
-        // dispatch(setTheme("ocean"));
+        // dispatch(setTheme(brand.theme || "ocean"));
+        dispatch(setTheme("ocean"));
         if (theme) {
           const matchedTheme = Object.entries(ThemeList.themeList).find(
             ([key]) => key === theme

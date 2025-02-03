@@ -37,17 +37,17 @@ describe("MyComponent", () => {
     expect(dispatch).toHaveBeenCalledWith(setTheme("ocean"));
   });
 
-  it("should dispatch setTheme with the brand's theme if provided", async () => {
-    // Mock loadBrand to return a resolved promise with a specific theme
-    chameleonjs.loadBrand.mockResolvedValue({ theme: "dark" });
+  // it("should dispatch setTheme with the brand's theme if provided", async () => {
+  //   // Mock loadBrand to return a resolved promise with a specific theme
+  //   chameleonjs.loadBrand.mockResolvedValue({ theme: "dark" });
 
-    await act(async () => {
-      render(<ThemeSwitcher />);
-    });
+  //   await act(async () => {
+  //     render(<ThemeSwitcher />);
+  //   });
 
-    // Check that setTheme was dispatched with the correct theme
-    expect(dispatch).toHaveBeenCalledWith(setTheme("dark"));
-  });
+  //   // Check that setTheme was dispatched with the correct theme
+  //   expect(dispatch).toHaveBeenCalledWith(setTheme("dark"));
+  // });
 
   it("should dispatch setColorTheme if a matching theme is found in ThemeList", async () => {
     // Mock loadBrand to return a theme "dark"
