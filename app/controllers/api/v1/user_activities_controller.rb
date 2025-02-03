@@ -2,8 +2,7 @@ module Api
   module V1
     class UserActivitiesController < ApplicationController
       before_action :set_section, only: [:create, :section_progress]
-      before_action :set_book, only: [:book_progress]
-      before_action :validate_user_activities, only: [:section_progress, :book_progress, :overall_progress]
+      before_action :validate_user_activities, only: [:section_progress] 
 
       def create
         service = UserActivities::UserActivityService.new(@current_user)
@@ -29,32 +28,7 @@ module Api
         render json: user_activity || {}
       end
 
-      def book_progress
-        service = UserActivities::UserActivityService.new(@current_user)
-        book_progress = service.calculate_book_progress(@book)
-
-        render json: {
-          book_id: @book.id,
-          book_title: @book.title
-        }.merge(book_progress)
-      end
-
-      def overall_progress
-        service = UserActivities::UserActivityService.new(@current_user)
-        progress_percentage = service.overall_progress
-
-        render json: {
-          user_id: @current_user.id,
-          overall_progress_percentage: progress_percentage
-        }
-      end
-
       private
-
-      def set_book
-        @book = Book&.find_by(vbid: params[:vbid])
-        render json: { error: I18n.t('book.book_not_found') }, status: :not_found unless @book
-      end
 
       def set_section
         @section = Section&.find_by(id: params[:section_id])

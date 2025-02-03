@@ -2,7 +2,8 @@ module Api
   module V1
     class BooksController < ApplicationController
 
-      before_action :set_book, only: [:show, :fetch_content_metadata]
+      before_action :set_book, only: [:show, :fetch_content_metadata, :book_progress]
+      before_action :validate_user_activities, only: [:book_progress]
 
       def index
         begin
@@ -104,6 +105,16 @@ module Api
         head :ok
       end
 
+      def book_progress
+        service = UserActivities::UserActivityService.new(@current_user)
+        book_progress = service.calculate_book_progress(@book)
+
+        render json: {
+          book_id: @book.id,
+          book_title: @book.title
+        }.merge(book_progress)
+      end
+
       private
 
       def valid_path?(path)
@@ -141,6 +152,10 @@ module Api
       def set_book
         @book = Book.find_by(vbid: params[:vbid])
         render json: { error: I18n.t('book.book_not_found') }, status: :not_found unless @book
+      end
+
+      def validate_user_activities
+        return render json: {} unless @current_user&.user_activities.presence
       end
     end
   end

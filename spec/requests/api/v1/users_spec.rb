@@ -113,4 +113,20 @@ RSpec.describe Api::V1::UsersController, type: :request do
       expect(Rails.cache.read(cache_key_2)).to be_nil
     end
   end
+
+  describe 'GET /api/v1/users/user_id/progress for retrieving overall user activity progress' do
+    let(:current_user) { create(:user) }
+    let(:book) { create(:book) }
+    let(:section) { create(:section, book: book) }
+    before do
+      allow_any_instance_of(AuthenticationService).to receive(:authenticate).and_return({ user: current_user })
+    end
+    it 'returns the overall progress of the user' do
+      current_user.books << book
+      user_activity = create(:user_activity, user: current_user, section: section, progress_percentage: 85)
+      get "/api/v1/users/#{current_user.id}/progress"
+      expect(response).to have_http_status(:ok)
+      expect(JSON.parse(response.body)['overall_progress_percentage']).to eq(85)
+    end
+  end
 end

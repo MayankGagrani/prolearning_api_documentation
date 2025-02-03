@@ -9,6 +9,9 @@ Rails.application.routes.draw do
   namespace :api do
     namespace :v1 do
       resources :books, param: :vbid, only: [:index, :show] do
+        member do 
+          get 'book_progress', to: 'books#book_progress'
+        end          
         collection do
           get :search, to: 'books#search', as: :search_books
           get :library, to: 'books#library', as: :library_books
@@ -21,14 +24,15 @@ Rails.application.routes.draw do
       resources :user_activities, only: [:create] do
         collection do
           get ':section_id/progress', to: 'user_activities#section_progress'
-          get ':vbid/book_progress', to: 'user_activities#book_progress'
-          get :progress, to: 'user_activities#overall_progress'
         end
       end
 
       post 'login', to: 'users#login'
 
       resources :users, only: [] do
+        member do 
+          get :progress, to: 'users#overall_progress'
+        end
         collection do
           get :refresh_activity, to: 'users#refresh_user_activity', as: :refresh_activity
           get :refresh_license_cache, to: 'users#refresh_user_license_cache', as: :refresh_license_cache

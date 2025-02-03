@@ -3,6 +3,8 @@ module Api
     class UsersController < ApplicationController
       include HttpRequestHelper
 
+      before_action :validate_user_activities, only: [:overall_progress]
+
       def login
         user_details = fetch_or_save_user_details(@current_user)
         render json: { user: user_details, message: I18n.t('user.login_success') }, status: :ok
@@ -17,6 +19,16 @@ module Api
         Rails.cache.delete(@current_user.last_activation_date_cache_key)
         Rails.cache.delete(@current_user.license_cache_key)
         render json: { message: I18n.t('licenses.refresh_cache') }, status: :ok
+      end
+
+      def overall_progress
+        service = UserActivities::UserActivityService.new(@current_user)
+        progress_percentage = service.overall_progress
+
+        render json: {
+          user_id: @current_user.id,
+          overall_progress_percentage: progress_percentage
+        }
       end
 
       private
@@ -37,6 +49,10 @@ module Api
       rescue StandardError => e
         Rails.logger.error(I18n.t('user.details_fetch_failed', error: e.message))
         user
+      end
+
+      def validate_user_activities
+        return render json: {} unless @current_user&.user_activities.presence
       end
     end
   end

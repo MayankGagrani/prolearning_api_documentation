@@ -354,4 +354,29 @@ RSpec.describe Api::V1::BooksController, type: :request do
       end
     end
   end
+
+  describe 'GET /api/v1/books/vbid/progress for retrieving user book progress' do
+    let(:current_user) { create(:user) }
+    let(:book) { create(:book) }
+    let(:section) { create(:section, book: book) }
+    before do
+      allow_any_instance_of(AuthenticationService).to receive(:authenticate).and_return({ user: current_user })
+    end
+    context 'when the book exists' do
+      it 'returns the progress of the book' do
+        user_activity = create(:user_activity, user: current_user, section: section, progress_percentage: 80)
+        get "/api/v1/books/#{book.vbid}/book_progress"
+        expect(response).to have_http_status(:ok)
+        expect(JSON.parse(response.body)['progress_percentage']).to eq(80)
+      end
+    end
+
+    context 'when the book does not exist' do
+      it 'returns a not found error' do
+        get "/api/v1/books/invalid/book_progress"
+        expect(response).to have_http_status(:not_found)
+        expect(JSON.parse(response.body)['error']).to eq(I18n.t('book.book_not_found'))
+      end
+    end
+  end
 end
