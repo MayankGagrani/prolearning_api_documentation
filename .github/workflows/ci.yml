@@ -30,10 +30,10 @@ jobs:
         ports:
           - "3306:3306"
         options: >-
-          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -ppassword"
-          --health-interval=5s
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -ppassword || exit 1"
+          --health-interval=10s
           --health-timeout=5s
-          --health-retries=3
+          --health-retries=5
 
     env:
       RAILS_ENV: test
@@ -55,13 +55,27 @@ jobs:
       - name: Install Dependencies
         run: bundle install
 
-      - name: Set up Database
-        run: bin/rails db:create db:schema:load --trace
+      - name: Wait for MySQL to be ready
+        run: sleep 15
+
+      - name: Check MySQL Status
+        run: mysql -h 127.0.0.1 -u root -p password -e "SELECT VERSION();"
+
+      - name: Setup Database
+        env:
+          RAILS_ENV: test
+          DATABASE_URL: mysql2://root:password@127.0.0.1:3306/myapp_test
+        run: |
+          bundle exec rails db:create
+          bundle exec rails db:migrate
 
       - name: Debug MySQL Connection
-        run: mysql -h 127.0.0.1 -u root -ppassword -e "SHOW DATABASES;"
+        run: mysql -h 127.0.0.1 -u root -p password -e "SHOW DATABASES;"
 
       - name: Run Tests
+        env:
+          RAILS_ENV: test
+          DATABASE_URL: mysql2://root:password@127.0.0.1:3306/myapp_test
         run: bundle exec rspec
 
 
