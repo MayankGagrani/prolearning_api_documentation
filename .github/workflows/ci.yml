@@ -59,7 +59,7 @@ jobs:
         run: sleep 15
 
       - name: Check MySQL Status
-        run: mysql -h 127.0.0.1 -u root -p password -e "SELECT VERSION();"
+        run: mysql -h 127.0.0.1 -u root -ppassword -e "SELECT VERSION();"
 
       - name: Setup Database
         env:
@@ -70,7 +70,7 @@ jobs:
           bundle exec rails db:migrate
 
       - name: Debug MySQL Connection
-        run: mysql -h 127.0.0.1 -u root -p password -e "SHOW DATABASES;"
+        run: mysql -h 127.0.0.1 -u root -ppassword -e "SHOW DATABASES;"
 
       - name: Run Tests
         env:
