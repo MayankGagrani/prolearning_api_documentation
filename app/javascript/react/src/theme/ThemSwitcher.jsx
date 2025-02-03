@@ -8,7 +8,7 @@ const ThemeSwitcher = () => {
   const dispatch = useDispatch();
 
   const theme = useSelector((state) => state.theme.SELECTED_THEME);
-  const storedColorTheme = useSelector((state) => state.theme.COLOR_THEME);
+
 
   useEffect(() => {
     chameleonjs
@@ -31,7 +31,7 @@ const ThemeSwitcher = () => {
       });
   }, [dispatch, theme]);
 
-  return <div></div>;
+  return <div data-testid="theme"></div>;
 };
 
 export default ThemeSwitcher;

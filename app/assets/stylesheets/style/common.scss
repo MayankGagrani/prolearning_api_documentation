@@ -153,3 +153,129 @@
     }
   }
 }
+
+.need-help {
+  //Home Need Help styling
+  .need-help-card {
+    display: flex;
+    padding: 16px 24px 16px 16px;
+    align-items: flex-start;
+    gap: 16px;
+    flex: 1 0 0;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0px 0px 16px 0px rgba(0, 0, 0, 0.08);
+    min-height: 220px;
+    .row {
+      margin: 0px -10px;
+    }
+    img {
+      margin-top: 7px;
+    }
+
+    h5 {
+      color: #1c1c1c;
+      font-family: "Roboto";
+      font-size: 20px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: normal;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #1c1c1c;
+      font-family: "Roboto";
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 24px;
+      width: 90%;
+      display: -webkit-box;
+      -webkit-line-clamp: 3; /* Show only 3 lines */
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis; /* Adds "..." at the end */
+      margin-bottom: 10px;
+    }
+    .card-icon {
+      margin-right: 10px;
+    }
+  }
+  .shop-card {
+    border-radius: 8px;
+    background: linear-gradient(90deg, #4cafc7 0%, #107ba8 83.17%);
+    display: flex;
+    padding-right: 25px;
+    padding-left: 25px;
+    padding-top: 20px;
+    min-height: 220px;
+    flex-direction: column;
+
+    h5 {
+      color: #ffff;
+      font-family: "Roboto";
+      font-size: 20px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: normal;
+      margin-bottom: 20px;
+    }
+
+    .shop-button {
+      border-radius: 10px;
+      border: 2px solid white;
+      padding: 7px 30px;
+      background: none;
+      color: white;
+      font-size: 16px;
+      line-height: 20px;
+      font-weight: 500;
+      img {
+        margin-right: 15px;
+      }
+    }
+    .shop-card-content {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .shop-card-image img {
+      max-width: 150%;
+      max-height: 150%;
+      object-fit: contain;
+      vertical-align: top;
+      margin-top: -52px;
+      margin-right: 30px;
+    }
+    .shop-card-details {
+      flex-grow: 1;
+      color: #ffffff;
+      font-family: "Roboto", sans-serif;
+      font-size: 16px;
+      line-height: 24px;
+    }
+    .shop-card-details p {
+      margin-bottom: 16px;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      display: -webkit-box;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #fff;
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 24px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding-left: 29px;
+    }
+  }
+}

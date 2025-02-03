@@ -1,16 +1,17 @@
-import React, { useEffect, useState } from "react";
+import React, { Suspense, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Routes, Route, Navigate, useNavigate } from "react-router-dom";
-import UserLogin from "./components/pages/UserLogin";
-import Home from "./components/pages/Home";
+
 import ThemeSwitcher from "./theme/ThemSwitcher";
 import SideBarContent from "./components/common/SideBarContent";
 import { LOGIN, HOME, MY_LIBRARY } from "./services/Routes";
 import { CheckLoggedIn } from "./services/LoginService";
 import { logout, setUserDetails } from "./redux";
-import MyLibrary from "./components/pages/MyLibrary";
 
-import ThemeList from "./theme/theme.json";
+// Lazy load components
+const UserLogin = React.lazy(() => import("./components/pages/UserLogin"));
+const Home = React.lazy(() => import("./components/pages/Home"));
+const MyLibrary = React.lazy(() => import("./components/pages/MyLibrary"));
 
 const App = () => {
   const [loggedIn, setLoggedIn] = useState(false);
@@ -48,14 +49,16 @@ const App = () => {
   return (
     <>
       {loggedIn ? (
-        <div className="">
+        <div>
           <SideBarContent />
           <div className="screens-section-container">
-            <Routes>
-              <Route path={HOME} element={<Home />} />
-              <Route path={MY_LIBRARY} element={<MyLibrary />} />
-              <Route path="/" element={<Navigate to={HOME} />} />
-            </Routes>
+            <Suspense fallback={<div>Loading...</div>}>
+              <Routes>
+                <Route path={HOME} element={<Home />} />
+                <Route path={MY_LIBRARY} element={<MyLibrary />} />
+                <Route path="/" element={<Navigate to={HOME} />} />
+              </Routes>
+            </Suspense>
           </div>
         </div>
       ) : (
