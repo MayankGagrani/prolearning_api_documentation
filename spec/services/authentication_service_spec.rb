@@ -9,7 +9,7 @@ RSpec.describe AuthenticationService, type: :service do
   let(:user) { create(:user, guid: '12345', email: 'test@example.com', access_token: nil) }
 
   before do
-    allow(JWT).to receive(:decode).with(token, nil, false).and_return([decoded_token])
+    allow(JWT).to receive(:decode).with(token, nil, false).and_return([ decoded_token ])
     allow(User).to receive(:manage_user).and_return(user)
     allow(service).to receive(:make_http_request).and_return(instance_double(Net::HTTPSuccess, body: '<credential access-token="some-access-token" email="test@example.com"/>'))
   end
@@ -21,7 +21,7 @@ RSpec.describe AuthenticationService, type: :service do
       it 'returns an error' do
         result = service.authenticate
         expect(result[:user]).to be_nil
-        expect(result[:error]).to eq('Token missing')
+        expect(result[:error]).to eq(I18n.t("authentication.missing_token"))
       end
     end
 
@@ -33,7 +33,7 @@ RSpec.describe AuthenticationService, type: :service do
       it 'returns an error' do
         result = service.authenticate
         expect(result[:user]).to be_nil
-        expect(result[:error]).to eq('Invalid token')
+        expect(result[:error]).to eq(I18n.t("authentication.invalid_token"))
       end
     end
 
@@ -43,7 +43,7 @@ RSpec.describe AuthenticationService, type: :service do
       it 'returns an error' do
         result = service.authenticate
         expect(result[:user]).to be_nil
-        expect(result[:error]).to eq('Invalid token')
+        expect(result[:error]).to eq(I18n.t("authentication.invalid_token"))
       end
     end
 
@@ -55,19 +55,19 @@ RSpec.describe AuthenticationService, type: :service do
       it 'returns an error' do
         result = service.authenticate
         expect(result[:user]).to be_nil
-        expect(result[:error]).to eq('Invalid credentials')
+        expect(result[:error]).to eq(I18n.t("authentication.invalid_credentials"))
       end
     end
 
     context 'when an unexpected error occurs' do
       before do
-        allow(service).to receive(:fetch_user_credentials).and_raise(StandardError, 'Unexpected error')
+        allow(service).to receive(:fetch_user_credentials).and_raise(StandardError, I18n.t("error.unexpected"))
       end
 
       it 'returns the error message' do
         result = service.authenticate
         expect(result[:user]).to be_nil
-        expect(result[:error]).to eq('Unexpected error')
+        expect(result[:error]).to eq(I18n.t("error.unexpected"))
       end
     end
 

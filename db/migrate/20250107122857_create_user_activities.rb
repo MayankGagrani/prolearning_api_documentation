@@ -13,6 +13,6 @@ class CreateUserActivities < ActiveRecord::Migration[8.0]
       t.timestamps
     end
     add_index :user_activities, :completion_state
-    add_index :user_activities, [:user_id, :section_id], unique: true, name: 'unique_user_section'
+    add_index :user_activities, [ :user_id, :section_id ], unique: true, name: 'unique_user_section'
   end
 end

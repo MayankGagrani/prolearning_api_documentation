@@ -1,12 +1,11 @@
 require 'rails_helper'
 
 RSpec.describe User, type: :model do
-
   it { should have_many(:user_activities).dependent(:destroy) }
   it { should have_many(:sections).through(:user_activities) }
   it { should have_many(:user_books).dependent(:destroy) }
   it { should have_many(:books).through(:user_books) }
-  
+
   describe '.manage_user' do
     let(:guid) { SecureRandom.uuid }
     let(:email) { Faker::Internet.email }

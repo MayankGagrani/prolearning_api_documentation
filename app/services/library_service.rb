@@ -1,11 +1,11 @@
 class LibraryService
   include HttpRequestHelper
 
-  CACHE_EXPIRATION = ENV.fetch('CACHE_EXPIRATION_IN_SECONDS', 24.hours.seconds).to_i
+  CACHE_EXPIRATION = ENV.fetch("CACHE_EXPIRATION_IN_SECONDS", 24.hours.seconds).to_i
 
   def initialize(user)
     @current_user = user
-    @api_key = ENV['API_KEY']
+    @api_key = ENV["API_KEY"]
     @access_token = @current_user.access_token
     @license_api = "#{ENV['VST_BASE_API']}/licenses"
     @last_activation_date_cache_key = @current_user.last_activation_date_cache_key
@@ -19,12 +19,12 @@ class LibraryService
       isbns = cached_isbns
     else
       update_cache(@current_last_activation_date)
-      
+
       licenses = fetch_licenses
       isbn_array = parse_licenses(licenses)
 
       isbns = Rails.cache.fetch(@license_cache_key, expires_in: CACHE_EXPIRATION) do
-        isbn_array.map { |data| data[:vbid] if (data[:kind] == "SCORM" && data[:type] == "online") }&.compact
+        isbn_array.map { |data| data[:vbid] if data[:kind] == "SCORM" && data[:type] == "online" }&.compact
       end
       handle_books(isbns, isbn_array)
     end
@@ -51,7 +51,7 @@ class LibraryService
   def fetch_last_activation_date
     response = User.get_user_detail(@current_user)
     user_detail_data = Nokogiri::XML(response.body)
-    user_detail_data.at_xpath('//last-activation-date')&.text
+    user_detail_data.at_xpath("//last-activation-date")&.text
   end
 
   # Update the cache with new activation date and fetch license data
@@ -76,18 +76,18 @@ class LibraryService
   def parse_licenses(response_body)
     doc = Nokogiri::XML(response_body)
 
-    unless doc.xpath('//license').any?
-      Rails.logger.error I18n.t('licenses.no_license_found')
-      raise I18n.t('licenses.no_license_found')
+    unless doc.xpath("//license").any?
+      Rails.logger.error I18n.t("licenses.no_license_found")
+      raise I18n.t("licenses.no_license_found")
     end
 
-    doc.xpath('//license').map do |license|
+    doc.xpath("//license").map do |license|
       {
-        vbid: license.attribute('isbn')&.value,
-        title: license.attribute('name')&.value,
-        author: license.attribute('publisher')&.value,
-        type: license.attribute('type')&.value,
-        kind: license.attribute('kind')&.value
+        vbid: license.attribute("isbn")&.value,
+        title: license.attribute("name")&.value,
+        author: license.attribute("publisher")&.value,
+        type: license.attribute("type")&.value,
+        kind: license.attribute("kind")&.value
       }
     end
   end
@@ -95,7 +95,7 @@ class LibraryService
   def handle_books(isbns, isbn_array)
     licensed_isbns = isbns&.compact
     existing_vbids = Book.where(vbid: licensed_isbns).pluck(:vbid).to_set
-    licensed_isbns_array = isbn_array - isbn_array.reject { |data| ( licensed_isbns.include?(data[:vbid]) && data[:type] == 'online') }
+    licensed_isbns_array = isbn_array - isbn_array.reject { |data| (licensed_isbns.include?(data[:vbid]) && data[:type] == "online") }
     new_books = licensed_isbns_array.reject { |data| existing_vbids.include?(data[:vbid]) }
 
     Book.create_new_books(new_books) if new_books.any?

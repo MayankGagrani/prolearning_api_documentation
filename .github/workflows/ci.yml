@@ -19,6 +19,12 @@ jobs:
           ruby-version: .ruby-version
           bundler-cache: true
 
+      - name: Install Dependencies
+        run: bundle install
+
+      - name: Run Rubocop
+        run: bundle exec rubocop --parallel
+
 
   # lint:
   #   runs-on: ubuntu-latest

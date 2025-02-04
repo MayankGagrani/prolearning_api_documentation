@@ -1,5 +1,4 @@
 class GcsPackageService
-
   def self.fetch_package_json(vbid)
     package_json_url = "Products/#{vbid}/package.json"
     local_file_path = fetch_and_cache_file(package_json_url)
@@ -14,7 +13,7 @@ class GcsPackageService
     end
   end
 
-  def self.fetch_and_cache_file(gcs_file_path, base_dir = 'storage/private')
+  def self.fetch_and_cache_file(gcs_file_path, base_dir = "storage/private")
     local_file_path = Rails.root.join(base_dir, gcs_file_path)
 
     unless File.exist?(local_file_path)
