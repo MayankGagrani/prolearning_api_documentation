@@ -1,64 +1,105 @@
 import React from "react";
-import { render, screen, waitFor } from '@testing-library/react'
-import * as LoginService from '../services/LoginService'
-import { MemoryRouter, useNavigate } from "react-router-dom";
-import UserLogin from '../components/pages/UserLogin'
+import { render, waitFor } from "@testing-library/react";
 import { Provider } from "react-redux";
-import configureStore from "redux-mock-store";
+import { createStore } from "redux";
+import { MemoryRouter, useNavigate } from "react-router-dom";
+import UserLogin from "../components/pages/UserLogin";
+import * as LoginService from "../services/LoginService";
+import { logout } from "../redux";
 
-
-const mockStore = configureStore([]);
-const initialState = {
-    course: {
-        VBID: null,
-        TOC: null,
-        OID: null,
-        SECTION_ID: null,
-    },
-    login: {
-        IS_LOGGED_IN: true,
-    },
-};
-const store = mockStore({ initialState });
-
-// Mocking the `CheckLoggedIn` function and `useNavigate` hook
 jest.mock("../services/LoginService");
 jest.mock("react-router-dom", () => ({
-    ...jest.requireActual("react-router-dom"),
-    useNavigate: jest.fn(),
+  ...jest.requireActual("react-router-dom"),
+  useNavigate: jest.fn(),
 }));
 
-describe('User Login', () => {
-    it("should redirect to /home when user is logged in", async () => {
-        // Mocking the API response for a successful login
-        LoginService.CheckLoggedIn.mockResolvedValue({
-            status: 200,
-            data: {
-                user: { id: 1, name: "Test User" }, // Mock user details
-            },
-        });
+jest.mock("../redux", () => ({
+  ...jest.requireActual("../redux"),
+  logout: jest.fn(() => ({ type: "LOGOUT" })),
+}));
 
-        // Create a mock navigate function
-        const mockNavigate = jest.fn();
-        useNavigate.mockImplementation(() => mockNavigate); // Mocking useNavigate
+describe("UserLogin Component", () => {
+  const mockStore = createStore((state) => state, {
+    course: {
+      VBID: null,
+      TOC: null,
+      OID: null,
+      SECTION_ID: null,
+    },
+    login: {
+      IS_LOGGED_IN: true,
+    },
+  });
 
-        // Mocking the setLoggedIn function
-        const mockSetLoggedIn = jest.fn();
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
 
-        // Render the component inside a MemoryRouter for navigation context
-        render(
-            <Provider store={store}>
-                <MemoryRouter>
-                    <UserLogin setLoggedIn={mockSetLoggedIn} />
-                </MemoryRouter>
-            </Provider>
-        );
-
-        // Wait for the side effect (i.e., the navigate call)
-        await waitFor(() => {
-            expect(mockSetLoggedIn).toHaveBeenCalledWith(true);
-            expect(mockNavigate).toHaveBeenCalledWith("/home");
-        });
+  it("should redirect to /home when user is logged in", async () => {
+    LoginService.CheckLoggedIn.mockResolvedValue({
+      status: 200,
+      data: {
+        user: { id: 1, name: "Test User" },
+      },
     });
 
+    const mockNavigate = jest.fn();
+    useNavigate.mockImplementation(() => mockNavigate);
+    const mockSetLoggedIn = jest.fn();
+
+    render(
+      <Provider store={mockStore}>
+        <MemoryRouter>
+          <UserLogin setLoggedIn={mockSetLoggedIn} />
+        </MemoryRouter>
+      </Provider>
+    );
+
+    await waitFor(() => {
+      expect(mockSetLoggedIn).toHaveBeenCalledWith(true);
+      expect(mockNavigate).toHaveBeenCalledWith("/home");
+    });
+  });
+
+  it("should handle 401 error and redirect to login page", async () => {
+    LoginService.CheckLoggedIn.mockRejectedValue({ response: { status: 401 } });
+
+    delete window.location;
+    window.location = { href: "" };
+
+    render(
+      <Provider store={mockStore}>
+        <MemoryRouter>
+          <UserLogin setLoggedIn={jest.fn()} />
+        </MemoryRouter>
+      </Provider>
+    );
+
+    await waitFor(() => {
+      expect(logout).toHaveBeenCalled();
+      expect(window.location.href).toContain("https://login-dev.vitalsource.com/");
+    });
+  });
+
+  it("should log an error if a non-401 error occurs", async () => {
+    const consoleErrorSpy = jest.spyOn(console, "error").mockImplementation();
+    LoginService.CheckLoggedIn.mockRejectedValue(new Error("Network Error"));
+
+    render(
+      <Provider store={mockStore}>
+        <MemoryRouter>
+          <UserLogin setLoggedIn={jest.fn()} />
+        </MemoryRouter>
+      </Provider>
+    );
+
+    await waitFor(() => {
+      expect(consoleErrorSpy).toHaveBeenCalledWith(
+        "Error while fetching login status:",
+        expect.any(Error)
+      );
+    });
+
+    consoleErrorSpy.mockRestore();
+  });
 });
