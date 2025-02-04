@@ -5,7 +5,6 @@ Rails.application.routes.draw do
   # Can be used by load balancers and uptime monitors to verify that the app is live.
   get "up" => "rails/health#show", as: :rails_health_check
   root 'home#index'
-  get '*path', to: 'home#index'
 
   namespace :api do
     namespace :v1 do
@@ -41,4 +40,6 @@ Rails.application.routes.draw do
       end
     end
   end
+
+  get '*path', to: 'home#index'
 end
