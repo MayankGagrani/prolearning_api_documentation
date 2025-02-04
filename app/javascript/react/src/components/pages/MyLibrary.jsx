@@ -35,7 +35,7 @@ const MyLibrary = (props) => {
   }, []);
 
   const OnCourseClick = async (id, VBID) => {
-    console.log("Course Clicked");
+
   };
 
   return (
@@ -106,7 +106,7 @@ const MyLibrary = (props) => {
                       <div>
                         <button
                           onClick={(e) => {
-                            e.stopPropagation(); // Prevent triggering the onClick from the parent
+                            e.stopPropagation();
                           }}
                           className="btn-view-details"
                           style={{ marginRight: "8px" }}
@@ -117,7 +117,7 @@ const MyLibrary = (props) => {
                       <div>
                         <button
                           onClick={(e) => {
-                            e.stopPropagation(); // Prevent triggering the onClick from the parent
+                            e.stopPropagation();
                             OnCourseClick(book.id, book.vbid);
                           }}
                           className="btn-resume"
