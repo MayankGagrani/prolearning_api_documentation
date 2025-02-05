@@ -35,7 +35,7 @@ import { logout } from "../../redux";
   };
 
   const confirmLogout = () => {
-    window.location.href = `https://login-dev.vitalsource.com/logout?context=prolearninghub&redirect_uri=${window.location.origin}/login?&brand=prolearninghub-dev.vitalsource.com&method=universal&auth_host=prolearninghub-dev.vitalsource.com&auth_protocol=https`;
+    window.location.href = `https://login-dev.vitalsource.com/logout?context=prolearninghub&redirect_uri=${window.location.origin}/home?&brand=prolearninghub-dev.vitalsource.com&method=universal&auth_host=prolearninghub-dev.vitalsource.com&auth_protocol=https`;
     setTimeout(() => {
       dispatch(logout());
     }, 3000);
