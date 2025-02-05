@@ -6,13 +6,13 @@ module HttpRequestHelper
     https.use_ssl = true
 
     request = case method
-              when :get
-                Net::HTTP::Get.new(uri)
-              when :post
-                Net::HTTP::Post.new(uri)
-              else
-                raise ArgumentError, "Unsupported HTTP method: #{method}"
-              end
+    when :get
+      Net::HTTP::Get.new(uri)
+    when :post
+      Net::HTTP::Post.new(uri)
+    else
+      raise ArgumentError, "Unsupported HTTP method: #{method}"
+    end
 
     headers.each { |key, value| request[key] = value }
     request.body = body if body

@@ -2,7 +2,6 @@ require 'rails_helper'
 
 RSpec.describe GcsPackageService, type: :service do
   let(:book) { create(:book) }
-  # let(:book) { books.first }
   let(:vbid) { book.vbid }
   let(:package_json_url) { "Products/#{vbid}/package.json" }
   let(:local_file_path) { Rails.root.join('storage/private', package_json_url) }
@@ -61,11 +60,11 @@ RSpec.describe GcsPackageService, type: :service do
   end
 
   describe '.fetch_and_cache_file' do
-  	let(:mock_service) { instance_double(GoogleCloudStorageService) }
+    let(:mock_service) { instance_double(GoogleCloudStorageService) }
 
-	before do
-	    allow(GoogleCloudStorageService).to receive(:new).and_return(mock_service)
-	end
+    before do
+      allow(GoogleCloudStorageService).to receive(:new).and_return(mock_service)
+    end
 
     context 'when the file does not exist locally' do
       before do

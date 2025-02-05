@@ -51,21 +51,21 @@ module UserActivities
 
       if params[:content_type].present?
         case params[:content_type]
-        when 'scorm'
-          mapped_data[:progress_percentage] = [(activity_data[:progress_percentage].to_f || 0), 100].min
-          mapped_data[:completion_state] = activity_data[:completion_state] == 'completed' ? 'completed' : 'in-progress'
+        when "scorm"
+          mapped_data[:progress_percentage] = [ (activity_data[:progress_percentage].to_f || 0), 100 ].min
+          mapped_data[:completion_state] = activity_data[:completion_state] == "completed" ? "completed" : "in-progress"
           mapped_data[:score_value] = activity_data[:cmi_score_raw] || 0
           mapped_data[:time_spent_seconds] = activity_data[:cmi_total_time] || 0
-        when 'video', 'audio', 'text', 'html'
-          mapped_data[:progress_percentage] = [(activity_data[:progress_percentage].to_f || 0), 100].min
+        when "video", "audio", "text", "html"
+          mapped_data[:progress_percentage] = [ (activity_data[:progress_percentage].to_f || 0), 100 ].min
           mapped_data[:score_value] = activity_data[:score_value] || 0
-          mapped_data[:completion_state] = activity_data[:completion_state] || 'in-progress'
+          mapped_data[:completion_state] = activity_data[:completion_state] || "in-progress"
           mapped_data[:time_spent_seconds] = activity_data[:time_spent] || 0
         else
-          mapped_data[:error] = I18n.t('user_activities.invalid_content_type')
+          mapped_data[:error] = I18n.t("user_activities.invalid_content_type")
         end
       else
-        mapped_data[:error] = I18n.t('user_activities.missing_content_type')
+        mapped_data[:error] = I18n.t("user_activities.missing_content_type")
       end
 
       mapped_data

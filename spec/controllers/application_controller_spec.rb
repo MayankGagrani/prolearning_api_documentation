@@ -37,7 +37,7 @@ RSpec.describe ApplicationController, type: :controller do
 
     context 'when authentication fails with missing token' do
       before do
-        allow(auth_service).to receive(:authenticate).and_return({ user: nil, error: 'Token missing' })
+        allow(auth_service).to receive(:authenticate).and_return({ user: nil, error: I18n.t("authentication.missing_token") })
         get :index
       end
 
@@ -53,7 +53,7 @@ RSpec.describe ApplicationController, type: :controller do
 
     context 'when authentication fails with an invalid token' do
       before do
-        allow(auth_service).to receive(:authenticate).and_return({ user: nil, error: 'Invalid token' })
+        allow(auth_service).to receive(:authenticate).and_return({ user: nil, error: I18n.t("authentication.invalid_token") })
         cookies[:_aloha_universal_dev] = invalid_token # Use Rails cookies helper
         get :index
       end
