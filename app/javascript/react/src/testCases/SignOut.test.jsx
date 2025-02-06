@@ -2,12 +2,9 @@ import React from "react";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { Provider } from "react-redux";
 import { createStore } from "redux";
-import { logout } from "../redux";
 import { Logout } from "../services/CommonServices";
-import rootReducer from "../redux/rootReducer";
 import MyAccountPopup from "../components/popups/MyAccountPopup";
 
-// Mock the redux store
 const mockStore = createStore((state) => state, {
   theme: {
     COLOR_THEME: {
@@ -33,10 +30,9 @@ jest.mock("../services/CommonServices", () => ({
 
 describe("MyAccountPopup", () => {
   test.only("should redirect and dispatch logout action on confirmLogout", async () => {
-    // Mock window.location.origin to return a valid base URL
     const originalLocation = window.location;
     delete window.location;
-    window.location = { href: "https://prolearninghub-local.vitalsource.com/", origin: "http://localhost" }; // Mocking origin
+    window.location = { href: "https://prolearninghub-local.vitalsource.com/", origin: "http://localhost" }; 
 
     render(
       <Provider store={mockStore}>

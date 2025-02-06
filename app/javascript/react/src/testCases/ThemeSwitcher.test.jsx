@@ -1,10 +1,10 @@
-import { render, screen, act } from "@testing-library/react";
+import { render, act } from "@testing-library/react";
 import { useDispatch, useSelector } from "react-redux";
-import * as chameleonjs from "chameleonjs"; // Mock the external dependency
+import * as chameleonjs from "chameleonjs";
 import ThemeSwitcher from "../theme/ThemSwitcher";
 import {setTheme, setColorTheme } from "../redux";
 
-// Mocks
+
 jest.mock("react-redux", () => ({
   useDispatch: jest.fn(),
   useSelector: jest.fn(),
@@ -18,7 +18,7 @@ describe("MyComponent", () => {
   beforeEach(() => {
     dispatch = jest.fn();
     useDispatch.mockReturnValue(dispatch);
-    useSelector.mockReturnValue("ocean"); // Assuming the default theme is "ocean"
+    useSelector.mockReturnValue("ocean");
   });
 
   afterEach(() => {
