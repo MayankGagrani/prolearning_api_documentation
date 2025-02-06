@@ -1,0 +1,132 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: "{{APP_NAME}}-app"
+  labels:
+    app: "{{APP_NAME}}"
+    tier: app
+spec:
+  progressDeadlineSeconds: 2147483647
+  selector:
+    matchLabels:
+      app: "{{APP_NAME}}"
+      tier: app
+  minReadySeconds: 60
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 1
+  revisionHistoryLimit: 5
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        app: "{{APP_NAME}}"
+        tier: app
+    spec:
+      terminationGracePeriodSeconds: 60
+      containers:
+        - name: "{{APP_NAME}}"
+          image: "{{CONTAINER_IMAGE}}"
+          imagePullPolicy: IfNotPresent
+          lifecycle:
+            preStop:
+              exec:
+                command: ["/bootstrap/bin/prestop_nginx.sh"]
+          resources:
+            limits:
+              cpu: '{{CPU_LIMIT_APP}}'
+              memory: '{{MEMORY_LIMIT_APP}}'
+            requests:
+              cpu: '{{CPU_REQUEST_APP}}'
+              memory: '{{MEMORY_REQUEST_APP}}'
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 80
+              scheme: HTTP
+            successThreshold: 1
+            failureThreshold: 2
+            timeoutSeconds: 1
+            periodSeconds: 10
+            initialDelaySeconds: 200
+          readinessProbe:
+            httpGet:
+              path: /service/status
+              port: 80
+              scheme: HTTP
+            successThreshold: 1
+            failureThreshold: 3
+            timeoutSeconds: 3
+            periodSeconds: 10
+            initialDelaySeconds: 200
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          env:
+            - name: "APP_NAME"
+              value: "{{APP_NAME}}"
+            - name: "CONTAINER_IMAGE"
+              value: "{{CONTAINER_IMAGE}}"
+            - name: "RAILS_ENV"
+              value: "{{RAILS_ENV}}"
+            - name: "INIT_PASSENGER"
+              value: "1"
+            - name: "INIT_PROXYSQL"
+              value: "1"
+            - name: "INIT_GCPDNS"
+              value: "1"
+            - name: "PASSENGER_TEMPLATE"
+              value: "/webapp/docker/passenger.erb"
+            - name: "INIT_NGINX"
+              value: "1"
+            - name: "INIT_FLING"
+              value: "1"
+            - name: INIT_RUBY_WORKER
+              value: "1" 
+            - name: "IN_GCP"
+              value: "true"
+            - name: "REDIS_URL"
+              value: "{{REDIS_URL}}"
+            - name: "DATABASE_URL"
+              value: "{{DATABASE_URL}}"
+            - name: "SECRET_KEY_BASE"
+              value: "{{SECRET_KEY_BASE}}"
+            - name: "PROXYSQL_CNF"
+              value: "{{PROXYSQL_CNF}}"
+            - name: "RAILS_MAX_THREADS"
+              value: "{{RAILS_MAX_THREADS}}"
+            - name: "NEW_RELIC_KEY"
+              value: "{{NEW_RELIC_KEY}}"
+            - name: "PASSENGER_MAX_POOL_SIZE"
+              value: "{{PASSENGER_MAX_POOL_SIZE}}"
+            - name: "PASSENGER_MIN_INSTANCES"
+              value: "{{PASSENGER_MIN_INSTANCES}}"
+            - name: "DB_USERNAME"
+              value: "{{DB_USERNAME}}"
+            - name: "DB_PASSWORD"
+              value: "{{DB_PASSWORD}}"
+            - name: "DB_HOST"
+              value: "{{DB_HOST}}"
+            - name: "DB_PORT"
+              value: "{{DB_PORT}}"
+            - name: "ALOHA_COOKIE"
+              value: "{{ALOHA_COOKIE}}"
+            - name: "VST_BASE_API"
+              value: "{{VST_BASE_API}}"
+            - name: "REDIRECT_API"
+              value: "{{REDIRECT_API}}"
+            - name: "CACHE_EXPIRATION_IN_SECONDS"
+              value: "{{CACHE_EXPIRATION_IN_SECONDS}}"
+            - name: "API_KEY"
+              value: "{{API_KEY}}"
+            - name: "GOOGLE_CLOUD_PROJECT_ID"
+              value: "{{GOOGLE_CLOUD_PROJECT_ID}}"
+            - name: "GOOGLE_CLOUD_BUCKET_NAME"
+              value: "{{GOOGLE_CLOUD_BUCKET_NAME}}"
+            - name: "ENABLE_CACHING"
+              value: "{{ENABLE_CACHING}}"
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+status: {}

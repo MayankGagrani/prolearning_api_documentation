@@ -1,0 +1,70 @@
+init_submodules: true
+#slack_channel: ""    # slack channel - optional, identifies a slack channel for build progress reporting
+github_account: "vitalsource" # github namespace - from 'https://github.com/<namespace>' - lower case only.
+dev_default_vars: &dev_default_vars
+  RAILS_ENV: "develop"
+  validateK8sYaml: true
+  BUNDLER_VERSION: "2.4.19"
+  RAILS_MAX_THREADS: 5
+  MEMORY_REQUEST_APP: "2Gi"
+  MEMORY_LIMIT_APP: "4Gi"
+  CPU_REQUEST_APP: "500m"
+  CPU_LIMIT_APP: "1"
+  MIN_REPLICAS: 1
+  MAX_REPLICAS: 1
+  PASSENGER_MAX_POOL_SIZE: '5'
+  PASSENGER_MIN_INSTANCES: '5'
+  GCP_BUCKET_NAME: "vst-prolearninghub-content-dev"
+  PROXYSQL_CNF: "berglas://vst-prolearninghub-secrets-dev/PROXYSQL_CNF?destination=/proxysql/proxysql.cnf"
+  NEW_RELIC_KEY: "berglas://vst-prolearninghub-secrets-dev/NEW_RELIC_API_KEY"
+  DATABASE_URL: "berglas://vst-prolearninghub-secrets-dev/DATABASE_URL"
+  SECRET_KEY_BASE: "berglas://vst-prolearninghub-secrets-dev/secret_key_base"
+  DB_USERNAME: "berglas://vst-prolearninghub-secrets-dev/DB_USERNAME"
+  DB_PASSWORD: "berglas://vst-prolearninghub-secrets-dev/DB_PASSWORD"
+  DB_HOST: "berglas://vst-prolearninghub-secrets-dev/DB_HOST"
+  DB_PORT: "berglas://vst-prolearninghub-secrets-dev/DB_PORT"
+  ALOHA_COOKIE: "berglas://vst-prolearninghub-secrets-dev/ALOHA_COOKIE"
+  VST_BASE_API: "berglas://vst-prolearninghub-secrets-dev/VST_BASE_API"
+  REDIRECT_API: "berglas://vst-prolearninghub-secrets-dev/REDIRECT_API"
+  CACHE_EXPIRATION_IN_SECONDS: "berglas://vst-prolearninghub-secrets-dev/CACHE_EXPIRATION_IN_SECONDS"
+  API_KEY: "berglas://vst-prolearninghub-secrets-dev/API_KEY"
+  GOOGLE_CLOUD_PROJECT_ID: "berglas://vst-prolearninghub-secrets-dev/GOOGLE_CLOUD_PROJECT_ID"
+  GOOGLE_CLOUD_BUCKET_NAME: "berglas://vst-prolearninghub-secrets-dev/GOOGLE_CLOUD_BUCKET_NAME"
+  REDIS_URL: "berglas://vst-prolearninghub-secrets-dev/REDIS_URL"
+  ENABLE_CACHING: "berglas://vst-prolearninghub-secrets-dev/ENABLE_CACHING"
+
+branches:
+  develop:
+    app_name: "prolearninghub"
+    namespace: "prolearninghub-dev"
+    newrelic_app_ids: []
+    gke_environment: "vst-main-nonprod"
+    adc_account: "prolearninghub-dev@vst-main-nonprod.iam.gserviceaccount.com"
+    adc_project: "vst-main-nonprod"
+    cache_from: "any"
+    components:
+      - name: build
+        build:
+          ssh_auth: true
+          type: "docker"
+          vars:
+            <<: *dev_default_vars
+      - name: app
+        deploy:
+          type: "gke"
+          linked_component: build
+          before:
+            - name: "migration"
+              entrypoint: "/webapp/deploy/scripts/rake_migrate.sh"
+              gke_environment: "vst-main-nonprod"
+              multi_cluster: false
+              vars:
+                <<: *dev_default_vars
+                CPU_REQUEST: "0.25"
+                MEMORY_REQUEST: "1.5Gi"
+                CPU_LIMIT: "1"
+                MEMORY_LIMIT: "2.5Gi"
+          vars:
+            <<: *dev_default_vars
+            HPA_CPU_THRESHOLD: 80  # Scale when CPU exceeds 80%
+          resources: ["deployment", "backendconfig", "service", "ingress", "hpa", "pdb"]

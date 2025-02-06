@@ -1,0 +1,60 @@
+include /bootstrap/modules/nginx_includes/main.passenger;
+# main must go after any includes that bring in modules
+
+include /bootstrap/modules/nginx_includes/main;
+http {
+  include /bootstrap/modules/nginx_includes/http;
+  include /bootstrap/modules/nginx_includes/http.cloudflare;
+  include /bootstrap/modules/nginx_includes/http.passenger;
+
+  # Map bad referer URLs here to make it easy to add/remove
+  map $http_referer $bad_referer {
+    default                  0;
+  }
+
+  server {
+    access_log '/webapp/log/nginx/access.log' json;
+    error_log '/webapp/log/nginx/error.log';
+
+    include /bootstrap/modules/nginx_includes/location.https-redirect;
+    include /bootstrap/modules/nginx_includes/server;
+    include /bootstrap/modules/nginx_includes/server.passenger-newrelic.tmpl;
+    passenger_enabled on;
+    passenger_preload_bundler on;
+
+    # set a resolver for proxy-pass
+    resolver 8.8.8.8 8.8.4.4 ipv6=off;
+
+    location /protected_files/ {
+      internal;
+      alias /webapp/storage/private/;
+      add_header Content-Security-Policy "frame-ancestors 'self' *.vitalsource.com";
+
+      # Support range requests for videos and large files
+      add_header Accept-Ranges bytes;
+      sendfile on;
+      tcp_nopush on;
+
+      # Cache and optimize large file delivery
+      open_file_cache max=5000 inactive=60s;
+      open_file_cache_valid 1m;
+      open_file_cache_min_uses 2;
+      open_file_cache_errors on;
+    }
+
+    # needed to support iframes
+    add_header Content-Security-Policy "frame-ancestors 'self' *.vitalsource.com";
+
+    # Forbid referers that are included in the "bad_referer" map
+    if ($bad_referer) {
+      return 403;
+    }
+ 
+    # Liveness checks here to relieve pressure on the app
+
+    location /healthz  {
+        log_not_found off;
+        return 200 "Ayup!";
+    }
+  }
+}

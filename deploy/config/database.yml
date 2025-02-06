@@ -1,0 +1,22 @@
+default: &mysql_def
+  adapter: mysql2
+  strict: false
+  encoding: utf8mb4
+  reconnect: true
+  pool: <%= ENV.fetch('RAILS_MAX_THREADS', 5) %>
+
+default_primary: &default_primary
+  <<: *mysql_def
+  url: <%= ENV.fetch('DATABASE_URL') %>
+
+develop:
+  primary:
+    <<: *default_primary
+
+development:
+  primary:
+    <<: *default_primary
+
+production: &prod
+  primary:
+    <<: *default_primary

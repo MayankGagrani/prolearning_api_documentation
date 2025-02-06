@@ -1,0 +1,12 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: "{{APP_NAME}}"
+  annotations:
+    ingress.gcp.kubernetes.io/pre-shared-cert: "{{GC_VITALBOOK_WILDCARD}},{{VITALBOOK_WILDCARD}},{{VITALSOURCE_WILDCARD}}"
+spec:
+  defaultBackend:
+    service:
+      name: "{{APP_NAME}}"
+      port:
+        name: http

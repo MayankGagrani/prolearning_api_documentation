@@ -1,0 +1,12 @@
+apiVersion: autoscaling/v1
+kind: HorizontalPodAutoscaler
+metadata:
+  name: "{{APP_NAME}}-app"
+spec:
+  minReplicas: ++MIN_REPLICAS++
+  maxReplicas: ++MAX_REPLICAS++
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: "{{APP_NAME}}-app"
+  targetCPUUtilizationPercentage: 100
