@@ -1,8 +1,8 @@
 module Api
   module V1
     class UserActivitiesController < ApplicationController
-      before_action :set_section, only: [:create, :section_progress]
-      before_action :validate_user_activities, only: [:section_progress] 
+      before_action :set_section, only: [ :create, :section_progress ]
+      before_action :validate_user_activities, only: [ :section_progress ]
 
       def create
         service = UserActivities::UserActivityService.new(@current_user)
@@ -32,18 +32,18 @@ module Api
 
       def set_section
         @section = Section&.find_by(id: params[:section_id])
-        render json: { error: I18n.t('section.section_not_found') }, status: :not_found unless @section
+        render json: { error: I18n.t("section.section_not_found") }, status: :not_found unless @section
       end
 
       def activity_update_not_required?(user_activity_data)
         progress_reduced = user_activity_data[:progress_percentage].to_f < @user_activity.progress_percentage
-        scorm_completed = params[:content_type] == 'scorm' && @user_activity.completion_state == 'completed'
+        scorm_completed = params[:content_type] == "scorm" && @user_activity.completion_state == "completed"
 
         progress_reduced || scorm_completed
       end
 
       def validate_user_activities
-        return render json: {} unless @current_user&.user_activities.presence
+        render json: {} unless @current_user&.user_activities.presence
       end
     end
   end

@@ -96,4 +96,3 @@ RSpec.describe LibraryService, type: :service do
     end
   end
 end
-

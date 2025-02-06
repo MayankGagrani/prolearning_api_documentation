@@ -7,16 +7,16 @@ class AuthenticationService
 
   def authenticate
     token = extract_token
-    return { user: nil, error: 'Token missing' } unless token
+    return { user: nil, error: I18n.t("authentication.missing_token") } unless token
 
     decoded_token = decode_token(token)
-    return { user: nil, error: 'Invalid token' } unless valid_token?(decoded_token)
+    return { user: nil, error: I18n.t("authentication.invalid_token") } unless valid_token?(decoded_token)
 
-    user_data = fetch_user_credentials(decoded_token['sub'])
-    return { user: nil, error: 'Invalid credentials' } unless user_data
+    user_data = fetch_user_credentials(decoded_token["sub"])
+    return { user: nil, error: I18n.t("authentication.invalid_credentials") } unless user_data
 
-    user = User.manage_user(decoded_token['sub'], user_data[:email])
-    return { user: nil, error: 'User creation failed' } unless user
+    user = User.manage_user(decoded_token["sub"], user_data[:email])
+    return { user: nil, error: I18n.t("user.creation_error") } unless user
 
     user.access_token = user_data[:access_token]
     { user: user, error: nil }
@@ -27,7 +27,7 @@ class AuthenticationService
   private
 
   def extract_token
-    cookie_key = ENV['ALOHA_COOKIE'] || "_aloha_universal_dev"
+    cookie_key = ENV["ALOHA_COOKIE"] || "_aloha_universal_dev"
     @cookies[cookie_key]
   end
 
@@ -39,13 +39,13 @@ class AuthenticationService
   end
 
   def valid_token?(decoded_token)
-    decoded_token && decoded_token['sub'] && decoded_token['exp'] > Time.now.to_i
+    decoded_token && decoded_token["sub"] && decoded_token["exp"] > Time.now.to_i
   end
 
   def fetch_user_credentials(guid)
     url = "#{ENV['VST_BASE_API']}/credentials.xml"
     headers = {
-      "X-VitalSource-API-Key" => ENV['API_KEY'],
+      "X-VitalSource-API-Key" => ENV["API_KEY"],
       "Content-Type" => "application/xml"
     }
     body = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><credentials><credential guid=\"#{guid}\" /></credentials>"
@@ -61,8 +61,8 @@ class AuthenticationService
 
   def parse_credentials(response_body)
     xml_data = Nokogiri::XML(response_body)
-    credential = xml_data.at_xpath('//credential')
-    { access_token: credential['access-token'], email: credential['email'] }
+    credential = xml_data.at_xpath("//credential")
+    { access_token: credential["access-token"], email: credential["email"] }
   rescue Nokogiri::XML::SyntaxError
     nil
   end

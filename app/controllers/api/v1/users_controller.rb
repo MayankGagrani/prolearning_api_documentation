@@ -3,22 +3,22 @@ module Api
     class UsersController < ApplicationController
       include HttpRequestHelper
 
-      before_action :validate_user_activities, only: [:overall_progress]
+      before_action :validate_user_activities, only: [ :overall_progress ]
 
       def login
         user_details = fetch_or_save_user_details(@current_user)
-        render json: { user: user_details, message: I18n.t('user.login_success') }, status: :ok
+        render json: { user: user_details, message: I18n.t("user.login_success") }, status: :ok
       end
 
       def refresh_user_activity
         @current_user.user_activities.destroy_all
-        render json: { message: I18n.t('user_activities.activity_refreshed') }, status: :ok
+        render json: { message: I18n.t("user_activities.activity_refreshed") }, status: :ok
       end
 
       def refresh_user_license_cache
         Rails.cache.delete(@current_user.last_activation_date_cache_key)
         Rails.cache.delete(@current_user.license_cache_key)
-        render json: { message: I18n.t('licenses.refresh_cache') }, status: :ok
+        render json: { message: I18n.t("licenses.refresh_cache") }, status: :ok
       end
 
       def overall_progress
@@ -40,19 +40,19 @@ module Api
         return unless response&.body.present?
 
         xml_data = Nokogiri::XML(response.body)
-        first_name = xml_data.at_xpath('//first-name')&.text
-        last_name = xml_data.at_xpath('//last-name')&.text
+        first_name = xml_data.at_xpath("//first-name")&.text
+        last_name = xml_data.at_xpath("//last-name")&.text
 
         user.update(first_name:, last_name:) if first_name && last_name
 
         user
       rescue StandardError => e
-        Rails.logger.error(I18n.t('user.details_fetch_failed', error: e.message))
+        Rails.logger.error(I18n.t("user.details_fetch_failed", error: e.message))
         user
       end
 
       def validate_user_activities
-        return render json: {} unless @current_user&.user_activities.presence
+        render json: {} unless @current_user&.user_activities.presence
       end
     end
   end

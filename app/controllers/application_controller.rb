@@ -23,6 +23,6 @@ class ApplicationController < ActionController::Base
   end
 
   def render_unauthorized
-    render json: { error: 'Not Authorized' }, status: :unauthorized
+    render json: { error: "Not Authorized" }, status: :unauthorized
   end
 end

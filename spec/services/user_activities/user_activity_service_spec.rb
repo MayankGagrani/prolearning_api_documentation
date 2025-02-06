@@ -160,5 +160,4 @@ RSpec.describe UserActivities::UserActivityService, type: :service do
     expect(mapped_data[:error]).to eq(I18n.t('user_activities.missing_content_type'))
   end
 end
-
 end

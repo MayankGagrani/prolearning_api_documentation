@@ -36,7 +36,6 @@ RSpec.describe Api::V1::BooksController, type: :request do
 
 
    describe 'GET #index' do
-
     context 'when user has no activities but have licensed books' do
       before do
         get "/api/v1/books"
@@ -46,7 +45,7 @@ RSpec.describe Api::V1::BooksController, type: :request do
         expect(response).to have_http_status(:ok)
         data = JSON.parse(response.body)
         expect(data.count).to eq(2)
-        vbids = data.map{|book| book["vbid"]}
+        vbids = data.map { |book| book["vbid"] }
         expect(vbids).to eq(licensed_books.last(2).pluck(:vbid).reverse)
       end
 
@@ -54,8 +53,8 @@ RSpec.describe Api::V1::BooksController, type: :request do
         expect(response).to have_http_status(:ok)
         data = JSON.parse(response.body)
         expect(data.count).to eq(2)
-        progress = data.map{|book| book["progress_percentage"]}
-        expect(progress).to eq([0,0])
+        progress = data.map { |book| book["progress_percentage"] }
+        expect(progress).to eq([ 0, 0 ])
       end
     end
 
@@ -70,7 +69,6 @@ RSpec.describe Api::V1::BooksController, type: :request do
         data = JSON.parse(response.body)
         expect(data).to eq([])
     end
-
     end
 
     context 'when user has activities on at least 2 books' do
@@ -93,7 +91,7 @@ RSpec.describe Api::V1::BooksController, type: :request do
       end
 
       it 'fetches 1 activity book and 1 licensed book' do
-        expect(assigns(:books).pluck(:id)).to match_array([activity_books.first.id, licensed_books.last.id])
+        expect(assigns(:books).pluck(:id)).to match_array([ activity_books.first.id, licensed_books.last.id ])
       end
     end
 

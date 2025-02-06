@@ -15,14 +15,14 @@ class Book < ApplicationRecord
       )
     end
   end
-  
+
   def self.create_new_books(new_books)
     Book.insert_all(new_books.map do |book_data|
       {
         vbid: book_data[:vbid],
         title: book_data[:title],
         author: book_data[:author],
-        description: I18n.t('licenses.sample_description')
+        description: I18n.t("licenses.sample_description")
       }
     end)
   end

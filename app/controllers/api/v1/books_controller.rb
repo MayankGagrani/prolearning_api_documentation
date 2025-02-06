@@ -1,9 +1,8 @@
 module Api
   module V1
     class BooksController < ApplicationController
-
-      before_action :set_book, only: [:show, :fetch_content_metadata, :book_progress]
-      before_action :validate_user_activities, only: [:book_progress]
+      before_action :set_book, only: [ :show, :fetch_content_metadata, :book_progress ]
+      before_action :validate_user_activities, only: [ :book_progress ]
 
       def index
         begin
@@ -13,7 +12,7 @@ module Api
           else
             book_ids = @current_user.user_activities
                                     .includes(section: :book)
-                                    .order('user_activities.updated_at DESC')
+                                    .order("user_activities.updated_at DESC")
                                     .map { |activity| activity.section.book_id }.uniq.first(2)
             if book_ids.count < 2
               if book_ids.first == @user_licensed_books.last.id
@@ -32,8 +31,8 @@ module Api
             render json: [], status: :ok
           end
         rescue StandardError => e
-          Rails.logger.error(I18n.t('licenses.error_message') + " - #{e.message}")
-          render json: { error: I18n.t('licenses.error_message') }, status: :internal_server_error
+          Rails.logger.error(I18n.t("licenses.error_message") + " - #{e.message}")
+          render json: { error: I18n.t("licenses.error_message") }, status: :internal_server_error
         end
       end
 
@@ -42,12 +41,12 @@ module Api
       end
 
       def search
-        return render json: { error: I18n.t('book.search_blank') }, status: :bad_request if params[:search].blank?
+        return render json: { error: I18n.t("book.search_blank") }, status: :bad_request if params[:search].blank?
         books = Book.where("vbid LIKE ? OR title LIKE ?", "%#{params[:search]}%", "%#{params[:search]}%").distinct
         if books.any?
           render json: books, each_serializer: BookSerializer
         else
-          render json: { message: I18n.t('book.no_books_found') }, status: :ok
+          render json: { message: I18n.t("book.no_books_found") }, status: :ok
         end
       end
 
@@ -62,8 +61,8 @@ module Api
             render json: [], status: :ok
           end
         rescue StandardError => e
-          Rails.logger.error(I18n.t('licenses.error_message') + " - #{e.message}")
-          render json: { error: I18n.t('licenses.error_message') }, status: :internal_server_error
+          Rails.logger.error(I18n.t("licenses.error_message") + " - #{e.message}")
+          render json: { error: I18n.t("licenses.error_message") }, status: :internal_server_error
         end
       end
 
@@ -78,7 +77,7 @@ module Api
         end
         render json: { package_json: package_json, sections: @book.sections }
         rescue StandardError => e
-          render json: { error: I18n.t('book.package_json_not_found') }, status: :internal_server_error
+          render json: { error: I18n.t("book.package_json_not_found") }, status: :internal_server_error
         end
       end
 
@@ -95,12 +94,12 @@ module Api
         end
 
         mime_type = Mime::Type.lookup_by_extension(params[:format]) || Rack::Mime.mime_type(".#{params[:format]}")
-        relative_path = full_path.sub(Rails.root.join('storage/private').to_s, '')
+        relative_path = full_path.sub(Rails.root.join("storage/private").to_s, "")
         # Set headers for Nginx
-        response.headers['Content-Type'] = mime_type
-        response.headers['Content-Disposition'] = 'inline'
+        response.headers["Content-Type"] = mime_type
+        response.headers["Content-Disposition"] = "inline"
         # Tell Nginx to handle the file serving
-        response.headers['X-Accel-Redirect'] = "/protected_files#{relative_path}"
+        response.headers["X-Accel-Redirect"] = "/protected_files#{relative_path}"
 
         head :ok
       end
@@ -118,7 +117,7 @@ module Api
       private
 
       def valid_path?(path)
-        path.to_s.start_with?(Rails.root.join('storage', 'private').to_s)
+        path.to_s.start_with?(Rails.root.join("storage", "private").to_s)
       end
 
       def new_sections_added?(package_json, current_sections)
@@ -133,7 +132,7 @@ module Api
       end
 
       def calculate_progress_for_books
-        section_ids_by_book = @books.map { |book| [book.id, book.section_ids] }.to_h
+        section_ids_by_book = @books.map { |book| [ book.id, book.section_ids ] }.to_h
         user_progress_by_section = @current_user.user_activities.where(section_id: section_ids_by_book.values.flatten)
                                     .group(:section_id).sum(:progress_percentage)
         @books.map do |book|
@@ -151,11 +150,11 @@ module Api
 
       def set_book
         @book = Book.find_by(vbid: params[:vbid])
-        render json: { error: I18n.t('book.book_not_found') }, status: :not_found unless @book
+        render json: { error: I18n.t("book.book_not_found") }, status: :not_found unless @book
       end
 
       def validate_user_activities
-        return render json: {} unless @current_user&.user_activities.presence
+        render json: {} unless @current_user&.user_activities.presence
       end
     end
   end
