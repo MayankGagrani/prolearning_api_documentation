@@ -94,23 +94,12 @@ jobs:
         uses: actions/checkout@v4
         with:
           path: repository
-
       - name: Build
         run: gh_helper build
         env:
           VST_DEBUG: 1
-
-  deploy:
-    if: github.ref == 'refs/heads/develop'
-    runs-on: [self-hosted, vst-main-build]
-    needs: build  # Ensures 'deploy' runs only if 'build' succeeds
-    steps:
-      - name: Checkout Source
-        uses: actions/checkout@v4
-        with:
-          path: repository
-
       - name: Deploy
         run: gh_helper deploy
         env:
           VST_DEBUG: 1
+
