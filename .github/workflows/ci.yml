@@ -105,6 +105,11 @@ jobs:
     runs-on: [self-hosted, vst-main-build]
     needs: build  # Ensures 'deploy' runs only if 'build' succeeds
     steps:
+      - name: Checkout Source
+        uses: actions/checkout@v4
+        with:
+          path: repository
+
       - name: Deploy
         run: gh_helper deploy
         env:
