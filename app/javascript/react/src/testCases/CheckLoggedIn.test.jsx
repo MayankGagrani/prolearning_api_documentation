@@ -7,11 +7,11 @@ jest.mock("axios");
 describe("CheckLoggedIn", () => {
   test("should return response on successful login", async () => {
     const mockResponse = { data: { loggedIn: true } };
-    axios.post.mockResolvedValue(mockResponse); // Mock axios.post to resolve with mockResponse
+    axios.post.mockResolvedValue(mockResponse);
 
     const response = await CheckLoggedIn();
     expect(response).toEqual(mockResponse);
-    expect(axios.post).toHaveBeenCalledWith(LOGIN_URL); // Ensure the correct API URL is called
+    expect(axios.post).toHaveBeenCalledWith(LOGIN_URL); 
   });
 
   test("should throw error on failed login", async () => {
@@ -25,6 +25,6 @@ describe("CheckLoggedIn", () => {
       expect(error).toEqual(mockError);
     }
 
-    expect(axios.post).toHaveBeenCalledWith(LOGIN_URL); // Ensure the correct API URL is called
+    expect(axios.post).toHaveBeenCalledWith(LOGIN_URL); 
   });
 });

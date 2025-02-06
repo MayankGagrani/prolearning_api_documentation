@@ -1,11 +1,11 @@
-import React, { use } from "react";
+import React from "react";
 import { render, screen, waitFor, fireEvent } from "@testing-library/react";
 import { Provider } from "react-redux";
 import { createStore } from "redux";
 import { BrowserRouter as Router } from "react-router-dom";
 import MyLibrary from "../components/pages/MyLibrary";
 import { GetLibrary } from "../services/LibraryService";
-import { logout } from "../redux";
+import { Logout } from "../services/CommonServices";
 import { useDispatch } from "react-redux";
 
 // Mock Redux store
@@ -26,8 +26,8 @@ jest.mock("../services/LibraryService", () => ({
   GetLibrary: jest.fn(),
 }));
 
-jest.mock("../redux", () => ({
-  logout: jest.fn(),
+jest.mock("../services/CommonServices", () => ({
+  Logout: jest.fn(),
 }));
 
 jest.mock("react-redux", () => ({
@@ -138,7 +138,7 @@ describe("MyLibrary Component", () => {
     );
 
     await waitFor(() => {
-      expect(logout).toHaveBeenCalled();
+      expect(Logout).toHaveBeenCalled();
     });
   });
 });
