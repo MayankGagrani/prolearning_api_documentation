@@ -14,7 +14,6 @@ const UserLogin = (props) => {
       try {
         const response = await CheckLoggedIn();
         if (response.status === 200) {
-          props.setLoggedIn(true);
           dispatch(setUserDetails(response.data.user));
           dispatch(isLoggedIn(true));
           navigate("/home");

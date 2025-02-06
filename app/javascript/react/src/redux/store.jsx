@@ -23,4 +23,11 @@ const store = configureStore({
 });
 
 export const persistor = persistStore(store);
+
+if(sessionStorage.getItem("logout") === "true")
+{
+    sessionStorage.removeItem("logout");
+    persistor.purge();
+}
+
 export default store;

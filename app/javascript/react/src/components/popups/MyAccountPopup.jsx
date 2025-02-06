@@ -8,7 +8,7 @@ import CloseWhiteIcon from "../../assests/images/icons/Closewhite.svg";
 import EditIcon from "../../assests/images/icons/EditIcon.svg";
 import LockIcon from "../../assests/images/icons/LockIcon.svg";
 import LogoutIcon from "../../assests/images/icons/LogoutIcon.svg";
-import { logout } from "../../redux";
+import { Logout } from "../../services/CommonServices";
 
  const MyAccountPopup = ({showModal,closeModal}) => {
   if (!showModal) return null; 
@@ -35,10 +35,7 @@ import { logout } from "../../redux";
   };
 
   const confirmLogout = () => {
-    window.location.href = `https://login-dev.vitalsource.com/logout?context=prolearninghub&redirect_uri=${window.location.origin}/home?&brand=prolearninghub-dev.vitalsource.com&method=universal&auth_host=prolearninghub-dev.vitalsource.com&auth_protocol=https`;
-    setTimeout(() => {
-      dispatch(logout());
-    }, 3000);
+  Logout();
   };
 
 

@@ -6,29 +6,30 @@ import ThemeSwitcher from "./theme/ThemSwitcher";
 import SideBarContent from "./components/common/SideBarContent";
 import { LOGIN, HOME, MY_LIBRARY } from "./services/Routes";
 import { CheckLoggedIn } from "./services/LoginService";
-import { logout, setUserDetails } from "./redux";
+import { logout, setUserDetails, isLoggedIn,setFirstLogin } from "./redux";
+import { Logout } from "./services/CommonServices";
 
 // Lazy load components
-const UserLogin = React.lazy(() => import("./components/pages/UserLogin"));
 const Home = React.lazy(() => import("./components/pages/Home"));
 const MyLibrary = React.lazy(() => import("./components/pages/MyLibrary"));
+const PageNotFound = React.lazy(() => import("./components/pages/PageNotFound"));
 
 const App = () => {
-  const [loggedIn, setLoggedIn] = useState(false);
-  const isLoggedIn = useSelector((state) => state.login.IS_LOGGED_IN);
+  const loggedIn = useSelector((state) => state.login.IS_LOGGED_IN);
+  const firstLogin = useSelector((state) => state.login.FIRST_LOGIN);
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
   useEffect(() => {
-    setLoggedIn(isLoggedIn);
     const fetchLoginStatus = async () => {
       try {
         const response = await CheckLoggedIn();
         if (response.status === 200) {
           dispatch(setUserDetails(response.data.user));
-          if (!isLoggedIn && location.pathname !== LOGIN) {
-            navigate(LOGIN);
-          } else if (isLoggedIn && location.pathname === LOGIN) {
+          dispatch(isLoggedIn(true));
+
+          if (!firstLogin) {
+            dispatch(setFirstLogin(true));
             navigate(HOME);
           }
         }
@@ -44,12 +45,12 @@ const App = () => {
       document.documentElement.style.setProperty("--my-color", window.myColor);
     };
     fetchLoginStatus();
-  }, [isLoggedIn]);
+  }, []);
 
   return (
     <>
       {loggedIn ? (
-        <div>
+        <div className="screens-container">
           <SideBarContent />
           <div className="screens-section-container">
             <Suspense fallback={<div>Loading...</div>}>
@@ -57,17 +58,18 @@ const App = () => {
                 <Route path={HOME} element={<Home />} />
                 <Route path={MY_LIBRARY} element={<MyLibrary />} />
                 <Route path="/" element={<Navigate to={HOME} />} />
+                <Route path="*" element={<PageNotFound />} />
               </Routes>
             </Suspense>
           </div>
         </div>
       ) : (
-        <Routes>
-          <Route
-            path={LOGIN}
-            element={<UserLogin setLoggedIn={setLoggedIn} />}
-          />
-        </Routes>
+        <div className="screens-container">
+        <Suspense fallback={<div>Loading...</div>}>
+          <Routes>
+          </Routes>
+        </Suspense>
+      </div>
       )}
       <ThemeSwitcher />
     </>
