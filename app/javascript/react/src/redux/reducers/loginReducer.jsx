@@ -1,8 +1,9 @@
-import { IS_LOGGED_IN, USER_DETAILS } from "../constants";
+import { IS_LOGGED_IN, USER_DETAILS, FIRST_LOGIN } from "../constants";
 
 const initialState = {
     IS_LOGGED_IN: false,
-    USER_DETAILS:null
+    USER_DETAILS: null,
+    FIRST_LOGIN: false,
 }
 
 const LoginReducer = (state = initialState, action) => {
@@ -17,9 +18,14 @@ const LoginReducer = (state = initialState, action) => {
                 ...state,
                 USER_DETAILS: action.payload
             }
+        case FIRST_LOGIN:
+            return {
+                ...state,
+                FIRST_LOGIN: action.payload
+            }
         default:
             return state
     }
-}   
+}
 
 export default LoginReducer

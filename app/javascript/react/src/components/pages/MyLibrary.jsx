@@ -2,10 +2,9 @@ import React, { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { GetLibrary } from '../../services/LibraryService';
-import { logout } from '../../redux';
-import { LOGIN } from '../../services/Routes';
 import { Image } from 'react-bootstrap';
 import FreeText from "../../assests/images/Free-text.svg";
+import { Logout } from '../../services/CommonServices';
 
 const MyLibrary = (props) => {
   const [books, setBooks] = useState([]);
@@ -24,8 +23,7 @@ const MyLibrary = (props) => {
     }
     catch (error) {
       if (error.response && error.response.status === 401) {
-        dispatch(logout());
-        navigate(LOGIN);
+       Logout();
       }
     }
   };
