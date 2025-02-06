@@ -3,7 +3,7 @@ Rails.application.configure do
 
   config.consider_all_requests_local       = false
 
-  if (ENV["ENABLE_CACHING"] == "true" && ENV["REDIS_URL"].present?)
+  if ENV["ENABLE_CACHING"] == "true" && ENV["REDIS_URL"].present?
     config.action_controller.perform_caching = true
     config.action_controller.enable_fragment_cache_logging = true
 
@@ -32,7 +32,7 @@ Rails.application.configure do
   config.force_ssl = true
 
   # Add request_id to Rails.logger events
-  config.log_tags = [:request_id]
+  config.log_tags = [ :request_id ]
 
   config.lograge.enabled = true
   config.lograge.formatter = Lograge::Formatters::Logstash.new
