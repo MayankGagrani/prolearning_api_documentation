@@ -82,4 +82,10 @@ group :test do
   gem "webmock"
   gem "rails-controller-testing"
   gem "shoulda-matchers"
+  gem "cucumber-rails", require: false
+  gem "selenium-webdriver"
+  gem "watir"
+  gem "database_cleaner-active_record"
+  gem "mail"
+  gem "report_builder", "~> 0.1.1"
 end
