@@ -20,7 +20,6 @@ Rails.application.routes.draw do
 
       get ":vbid/content", to: "books#fetch_content_metadata", as: :fetch_content_metadata
       get ":oid/:cid/protected/*file", to: "books#fetch_protected_file", as: :fetch_protected_file
-      get "service/status", to: "service#status"
 
       resources :user_activities, only: [ :create ] do
         collection do
@@ -41,6 +40,6 @@ Rails.application.routes.draw do
       end
     end
   end
-
+  get "service/status", to: "home#status"
   get "*path", to: "home#index"
 end
