@@ -14,7 +14,6 @@ if [ ! -z "$INIT_PROXYSQL" ]; then
 fi
 
 cd /webapp/
-SKIP_REDIS=true /bin/berglas exec -- bundle exec rails db:create
 SKIP_REDIS=true /bin/berglas exec -- bundle exec rails db:migrate
 # TODO: Enable once we have HoneyBadger established for the project
 # SKIP_REDIS=true /bin/berglas exec -- bundle exec honeybadger deploy --environment=$RAILS_ENV

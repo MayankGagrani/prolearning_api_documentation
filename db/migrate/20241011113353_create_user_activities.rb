@@ -1,4 +1,4 @@
-class CreateUserActivities < ActiveRecord::Migration[8.0]
+class CreateUserActivities < ActiveRecord::Migration[7.1]
   def change
     create_table :user_activities do |t|
       t.references :user, null: false, foreign_key: true
@@ -13,6 +13,5 @@ class CreateUserActivities < ActiveRecord::Migration[8.0]
       t.timestamps
     end
     add_index :user_activities, :completion_state
-    add_index :user_activities, [ :user_id, :section_id ], unique: true, name: 'unique_user_section'
   end
 end
