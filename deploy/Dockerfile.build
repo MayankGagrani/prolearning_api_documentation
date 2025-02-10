@@ -40,6 +40,7 @@ RUN github_wrapper bundle config set frozen false
 RUN github_wrapper bundle config set without 'development test'
 RUN github_wrapper bundle install -j4
 RUN github_wrapper npm install
+RUN github_wrapper npm run build:css
 
 COPY . /webapp
 
