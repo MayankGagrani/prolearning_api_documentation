@@ -405,3 +405,215 @@
   line-height: 42px;
   font-weight: 600;
 }
+// sidebar css -------------------------------------------------------------------
+#sidebar ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* List items inside the sidebar */
+#sidebar ul li {
+  margin: 10px 0;
+}
+
+/* Links inside the list items */
+#sidebar ul li a {
+  color: #000000; /* White text color for links */
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 400;
+  display: block;
+  padding: 10px;
+  cursor: pointer;
+  width: 100%;
+  padding-right: 37px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  border-left: 4px solid transparent;
+}
+
+/* Link hover effect */
+#sidebar ul li a:hover {
+  background-color: #eaf7fc; /* Background color on hover */
+  border-left: 4px solid transparent;
+}
+
+.content-frame #sidebar ul li {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  border-top: 1px dashed var(--cloud-4, #dadada);
+  border-bottom: 1px dashed var(--cloud-4, #dadada);
+  padding: 0px 0px;
+  margin: 4px 0px;
+}
+.content-frame #sidebar ul li img {
+  width: 20px;
+  height: 20px;
+  position: absolute;
+  right: 8px;
+}
+#sidebar ul li a.active {
+  background-color: #eaf7fc;
+  border-inline-start: 4px solid #007FAD;
+}
+.completed {
+  display: none;
+}
+.Progress {
+  display: inline-block;
+}
+
+.circle-container {
+  position: absolute;
+  display: inline-block;
+  width: 27px;
+  height: 27px;
+  right: 7px;
+  top: 50%;
+    bottom: 50%;
+    transform: translate(8%, -64%);
+}
+
+.circle {
+  width: 31px;
+  height: 31px;
+  transform: rotate(-90deg); /* Rotate to start from top */
+}
+
+.circle-background {
+  fill: none;
+  stroke: #ddd;
+  stroke-width: 2; /* Stroke width adjusted for a 50px diameter */
+}
+
+.circle-progress {
+  fill: none;
+  stroke: #ca500f;
+  stroke-width: 2; /* Same stroke width for consistency */
+  stroke-linecap: round;
+  stroke-dasharray: 62.55; /* Circumference of the circle: 2 * π * 15.5px */
+  stroke-dashoffset: 62.55; /* Initially, set to 100% (no progress) */
+}
+
+.percentage-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 10px;
+  font-weight: bold;
+}
+
+//Navigation Styles -------------------------------------------------------------------
+#nav {
+  background-color: white;
+  padding: 10px;
+  position: fixed;
+  top: 56px;
+  left: 0;
+  width: 25%;
+  height: 100vh;
+  max-width: 230px;
+  box-shadow: 0px 1px 1px 0px #00000033;
+}
+.content-frame {
+  display: flex;
+}
+
+#nav a {
+  color: white;
+  text-decoration: none;
+  padding: 10px;
+}
+
+#nav a:hover {
+  background-color: #575757;
+}
+
+/* Content Styles */
+#content {
+  padding: 20px 20px 20px 25px;
+  text-align: center;
+  width: 100%;
+  height: 100vh;
+  margin-left: 220px;
+  background-color: #f2f4f9;
+}
+
+#scormContent {
+  padding: 20px;
+  text-align: center;
+  width: 100%;
+  height: 90vh;
+  margin-top: 50px;
+  background-color: rgba(229, 242, 255, 0.747);
+}
+
+#content iframe {
+  width: 100%;
+  height: -webkit-fill-available; /* Adjust height as needed */
+  border: none;
+  background-color: #fff;
+  height: 100%;
+}
+
+/* Footer Styles */
+#footer {
+  background-color: #333;
+  color: white;
+  text-align: center;
+  padding: 10px;
+  position: fixed;
+  width: 100%;
+  bottom: 0;
+}
+
+.back-button-nav {
+  position: relative;
+  width: 100%;
+  background: white;
+  box-shadow: rgba(0, 0, 0, 0.2) 0px 1px 1px 0px;
+  z-index: 100;
+  display: flex;
+  -webkit-box-pack: justify;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 12px 8px 6px;
+  flex-shrink: 0;
+
+}
+.back-button-nav .back-button { 
+  position: relative;
+  padding: 10px;
+  width: 100px;
+  height: 40px;
+  background: none !important;
+  border: none;
+
+}
+.back-icon{
+  position: absolute;
+  left: 10px;
+  height: 19px;
+  top: 12px;
+}
+.back-button-nav .back-button a{
+  line-height: 19px;
+  font-size: 16px;
+  text-decoration: none;
+  color: #000;
+  font-weight: 500;
+}
+
+.course-title {
+  margin: 0;
+  text-align: center;
+  flex-grow: 1;
+  font-size: 32px;
+  font-weight: bold;
+}

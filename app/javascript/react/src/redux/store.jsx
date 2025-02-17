@@ -6,7 +6,7 @@ import storage from 'redux-persist/lib/storage';
 const persistConfig = {
     key: 'root',
     storage, //use local storage
-    whitelist: ['login', 'theme'] //only persist login and theme
+    whitelist: ['login', 'theme','course'] //only persist  for whitelist reducers
 };
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);

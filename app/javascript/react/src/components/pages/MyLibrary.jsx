@@ -5,6 +5,9 @@ import { GetLibrary } from '../../services/LibraryService';
 import { Image } from 'react-bootstrap';
 import FreeText from "../../assests/images/Free-text.svg";
 import { Logout } from '../../services/CommonServices';
+import { setCourseDetails, setSelectedVBID } from '../../redux';
+import axios from 'axios';
+import { CONTENT_URL } from '../../services/APIService';
 
 const MyLibrary = (props) => {
   const [books, setBooks] = useState([]);
@@ -23,7 +26,7 @@ const MyLibrary = (props) => {
     }
     catch (error) {
       if (error.response && error.response.status === 401) {
-       Logout();
+        Logout();
       }
     }
   };
@@ -32,8 +35,51 @@ const MyLibrary = (props) => {
     fetchBooks();
   }, []);
 
-  const OnCourseClick = async (id, VBID) => {
+  const OnCourseClick = async (id, vbid) => {
+    dispatch(setSelectedVBID(vbid));
+    if (vbid) {
+      axios.request(`${CONTENT_URL}/${vbid}/content`)
+        .then((response) => {
+          const data = response.data.package_json;
+          const sections = response.data.sections;
+          const currentSectionId = sections[0].id; //check whether this is correct for selected toc
 
+          const courseData = {
+            TOC: data.course_details.toc,
+            TITLE: data.course_details.title,
+            OID: data.oid,
+            CID: data.cid,
+            SECTIONS: sections,
+            COURSE_TYPE: data.reader,
+            CURRENT_FILE_PATH: data.course_details.toc[0]?.content,
+            CURRENT_TYPE: data.course_details.toc[0]?.type,
+            CURRENT_SECTION_ID: currentSectionId,
+          }
+          dispatch(setCourseDetails(courseData));
+          selectCourseReader(vbid, response.data.package_json.reader, data.cid, data.oid, data.course_details.toc[0]?.type);
+        })
+        .catch((error) => {
+          if (error.response?.status === 401) {
+            Logout();
+          } else {
+            console.error("Error fetching content:", error.response?.data);
+          }
+        });
+    }
+  };
+
+  const selectCourseReader = (vbid, courseReader, courseCid, courseOid, type) => {
+    if (courseReader && courseCid && courseOid && type) {
+      if (
+        courseReader === "course" ||
+        courseReader === "html" ||
+        courseReader === "video"
+      ) {
+        navigate(`/course-content/${vbid}/${courseCid}/${courseOid}/${type}`, {});
+      } else if (courseReader === "scorm") {
+        navigate(`/scorm-content/${vbid}/${courseCid}/${courseOid}/${type}`, {});
+      }
+    }
   };
 
   return (

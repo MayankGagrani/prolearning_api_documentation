@@ -1,0 +1,68 @@
+import React, { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { useNavigate, useParams } from 'react-router-dom';
+import { updateCourseDetails } from '../../redux';
+
+
+const CourseToc = (props) => {
+    const { vbid } = useParams();
+    const navigate = useNavigate();
+    const dispatch = useDispatch();
+    const tocData = useSelector((state) => state.course.COURSE_DETAILS?.TOC);
+    const oid = useSelector((state) => state.course.COURSE_DETAILS?.OID);
+    const cid = useSelector((state) => state.course.COURSE_DETAILS?.CID);
+    const sectionData = useSelector((state) => state.course.COURSE_DETAILS?.SECTIONS);
+    const currentFilePath = useSelector((state) => state.course.COURSE_DETAILS?.CURRENT_FILE_PATH);
+    const currentSectionId = useSelector((state) => state.course.COURSE_DETAILS?.CURRENT_SECTION_ID);
+    const currentTocType = useSelector((state) => state.course.COURSE_DETAILS?.CURRENT_TYPE);
+
+    useEffect(() => {
+      props.loadContent(currentSectionId, cid, oid, currentFilePath, currentTocType);
+    }, []);
+
+    const handleSidebarClick = (e) => {
+        dispatch(updateCourseDetails({ 
+            CURRENT_TYPE: e.target.getAttribute("type"),
+            CURRENT_SECTION_ID: e.target.id,
+            CURRENT_FILE_PATH: e.target.getAttribute("data-filepath")
+        }));
+        navigate(`/course-content/${vbid}/${cid}/${oid}/${e.target.getAttribute("type")}`);
+        props.loadContent(e.target.id, cid, oid, e.target.getAttribute("data-filepath"), e.target.getAttribute("type"));
+    }
+    return (
+        <div id="nav">
+            <div id="sidebar">
+                <ul>
+                    {tocData?.map((item, index) => {
+                        const section = sectionData?.find(
+                            (sectionItem) => sectionItem.toc_id === item.id);
+                        if (["html", "scorm", "video"].includes(item.type)) {
+                            // const contentUrlPath = `/course-content/${vbid}/${cid}/${oid}/${item.type}`;
+                            const filePathUrl = item.content;
+                            const contentType = item.type;
+                            const isActive = item.id===currentSectionId? "active" : "disabled";
+
+                            return (
+                                <li className="itemList" key={item.id}>
+                                    <a
+                                        // href={contentUrlPath}
+                                        data-filepath={filePathUrl}
+                                        className={isActive}
+                                        type={contentType}
+                                        id={section?.id}
+                                        onClick={(e) => handleSidebarClick(e)}
+                                    >
+                                        {item.name}
+                                    </a>
+                                </li>
+                            );
+                        }
+                    })}
+
+                </ul>
+            </div>
+        </div>
+    )
+}
+
+export default CourseToc

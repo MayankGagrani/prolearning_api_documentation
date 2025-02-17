@@ -4,14 +4,16 @@ import { Routes, Route, Navigate, useNavigate } from "react-router-dom";
 
 import ThemeSwitcher from "./theme/ThemSwitcher";
 import SideBarContent from "./components/common/SideBarContent";
-import { LOGIN, HOME, MY_LIBRARY } from "./services/Routes";
+import { HOME, MY_LIBRARY,PLAYER_SELECTOR,COURSE_PLAYER } from "./services/Routes";
 import { CheckLoggedIn } from "./services/LoginService";
 import { logout, setUserDetails, isLoggedIn,setFirstLogin } from "./redux";
-import { Logout } from "./services/CommonServices";
+
 
 // Lazy load components
 const Home = React.lazy(() => import("./components/pages/Home"));
 const MyLibrary = React.lazy(() => import("./components/pages/MyLibrary"));
+const PlayerSelector = React.lazy(() => import("./components/coursePlayer/PlayerSelector"));
+const CoursePlayer = React.lazy(() => import("./components/coursePlayer/CoursePlayer"));
 const PageNotFound = React.lazy(() => import("./components/pages/PageNotFound"));
 
 const App = () => {
@@ -19,6 +21,12 @@ const App = () => {
   const firstLogin = useSelector((state) => state.login.FIRST_LOGIN);
   const navigate = useNavigate();
   const dispatch = useDispatch();
+
+  const isCoursePage =
+  location.pathname.startsWith("/course-content/") ||
+  location.pathname.startsWith("/course-sample/") ||
+  location.pathname.startsWith("/scorm-content/") ||
+  location.pathname.startsWith("/course-reader/");
 
   useEffect(() => {
     const fetchLoginStatus = async () => {
@@ -50,6 +58,7 @@ const App = () => {
   return (
     <>
       {loggedIn ? (
+        !isCoursePage ? (
         <div className="screens-container">
           <SideBarContent />
           <div className="screens-section-container">
@@ -63,6 +72,16 @@ const App = () => {
             </Suspense>
           </div>
         </div>
+        ) : 
+        (<> 
+        <Suspense fallback={<div>Loading...</div>}>
+          <Routes>
+            <Route path={PLAYER_SELECTOR} element={<PlayerSelector />} />
+            <Route path={COURSE_PLAYER} element={<CoursePlayer />} />
+          </Routes>
+        </Suspense>
+        </>)
+
       ) : (
         <div className="screens-container">
         <Suspense fallback={<div>Loading...</div>}>
