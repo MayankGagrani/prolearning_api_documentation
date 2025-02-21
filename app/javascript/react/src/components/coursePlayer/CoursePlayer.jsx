@@ -1,44 +1,49 @@
-import React, { useEffect, useRef, useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom';
-import { Outlet } from 'react-router-dom';
+import React, { useRef, useState } from 'react'
+import { useNavigate} from 'react-router-dom';
 import CourseToc from './CourseToc';
 import { CONTENT_URL } from '../../services/APIService';
 import axios from 'axios';
 import { Logout } from '../../services/CommonServices';
 import backButton from '../../assests/images/small_left.svg';
 import { useSelector } from 'react-redux';
+import VideoPlayer from './VideoPlayer';
 
 const CoursePlayer = () => {
-    const { vbid } = useParams();
     const iframeRef = useRef(null);
-    const [iframeSrc, setIframeSrc] = useState();
     const navigate = useNavigate();
     const courseTitle = useSelector(state => state.course.COURSE_DETAILS.TITLE);
-
-    useEffect(() => {
-        // loadContent(1,"CID_001","OID_0000001","text.html","html");
-    }, [vbid]);
+    const tocLength = useSelector((state) => state.course.COURSE_DETAILS?.TOC?.length || 0);
+    const [videoUrl, setVideoUrl] = useState(null);
 
     const loadContent = (contentId, cid, oid, file_path, updatedType) => {
         const url = `${CONTENT_URL}/${oid}/${cid}/protected/${file_path}`;
-        axios.request(url)
-            .then((response) => {
-                if (response.status === 200) {
-                    const iframe = document.getElementById("content-iframe-course");
-                    if (updatedType === "html") {
-                        const blob = new Blob([response.data], { type: "text/html" });
-                        const htmlIframeSrc = URL.createObjectURL(blob);
-                        iframe.src = htmlIframeSrc;
+
+        if (updatedType === "video") {
+            setVideoUrl(url);
+        }
+
+        else {
+            axios.request(url)
+                .then((response) => {
+                    if (response.status === 200) {
+                        const iframe = document.getElementById("content-iframe-course");
+                        const responseUrl = response.config.url;
+                        if (updatedType === "html") {
+                            iframe.src = responseUrl;
+                        }
+                        else if (updatedType === "scorm") {
+                            iframe.src = responseUrl;                                                  
+                        } 
                     }
-                }
-            })
-            .catch((error) => {
-                if (error.response?.status === 401) {
-                    Logout();
-                } else {
-                    console.error("Error fetching content:", error.response?.data);
-                }
-            })
+                })
+                .catch((error) => {
+                    if (error.response?.status === 401) {
+                        Logout();
+                    } else {
+                        console.error("Error fetching content:", error.response?.data);
+                    }
+                })
+        }
     }
 
     const onBackClick = () => {
@@ -54,17 +59,23 @@ const CoursePlayer = () => {
                 </button>
                 <h1 className="course-title">{courseTitle}</h1>
             </div>
-            <div id="component-container">
-                <div className="content-frame">
+            <div id={tocLength > 1 ? "component-container" : ""}>
+                <div className={tocLength > 1 ? "content-frame" : ""}>                 
+                    <div id={tocLength > 1 ? "content" : "single-content"}>
 
-                    <div id="content">
-                        <CourseToc loadContent={loadContent} />
-                        <iframe
-                            ref={iframeRef}
-                            id="content-iframe-course"
-                            src={iframeSrc}
-                            style={{ width: "100%", height: "100%" }}
-                        />
+                        <div className={tocLength > 1 ? "" : "hidden-toc"}>
+                            <CourseToc loadContent={loadContent} setVideoUrl={setVideoUrl} />
+                        </div>
+
+                        {videoUrl ? (
+                            <VideoPlayer videoUrl={videoUrl} />
+                        ) : (
+                            <iframe
+                                ref={iframeRef}
+                                id="content-iframe-course"
+                                style={{ width: "100%", height: "100%" }}
+                            />
+                        )}
 
                         <div
                             id="scormdebug"

@@ -4,7 +4,7 @@ import { Routes, Route, Navigate, useNavigate } from "react-router-dom";
 
 import ThemeSwitcher from "./theme/ThemSwitcher";
 import SideBarContent from "./components/common/SideBarContent";
-import { HOME, MY_LIBRARY,PLAYER_SELECTOR,COURSE_PLAYER } from "./services/Routes";
+import { HOME, MY_LIBRARY,COURSE_PLAYER, SCORM_PLAYER, XAPI_CONTENT_PLAYER } from "./services/Routes";
 import { CheckLoggedIn } from "./services/LoginService";
 import { logout, setUserDetails, isLoggedIn,setFirstLogin } from "./redux";
 
@@ -12,9 +12,10 @@ import { logout, setUserDetails, isLoggedIn,setFirstLogin } from "./redux";
 // Lazy load components
 const Home = React.lazy(() => import("./components/pages/Home"));
 const MyLibrary = React.lazy(() => import("./components/pages/MyLibrary"));
-const PlayerSelector = React.lazy(() => import("./components/coursePlayer/PlayerSelector"));
 const CoursePlayer = React.lazy(() => import("./components/coursePlayer/CoursePlayer"));
 const PageNotFound = React.lazy(() => import("./components/pages/PageNotFound"));
+const ScormPlayer = React.lazy(() => import("./components/coursePlayer/ScormPlayer"));
+const XapiCourse = React.lazy(() => import("./components/coursePlayer/XapiCourse"));
 
 const App = () => {
   const loggedIn = useSelector((state) => state.login.IS_LOGGED_IN);
@@ -26,7 +27,8 @@ const App = () => {
   location.pathname.startsWith("/course-content/") ||
   location.pathname.startsWith("/course-sample/") ||
   location.pathname.startsWith("/scorm-content/") ||
-  location.pathname.startsWith("/course-reader/");
+  location.pathname.startsWith("/course-reader/") ||
+  location.pathname.startsWith("/xapi-content/");
 
   useEffect(() => {
     const fetchLoginStatus = async () => {
@@ -76,8 +78,9 @@ const App = () => {
         (<> 
         <Suspense fallback={<div>Loading...</div>}>
           <Routes>
-            <Route path={PLAYER_SELECTOR} element={<PlayerSelector />} />
             <Route path={COURSE_PLAYER} element={<CoursePlayer />} />
+            <Route path={SCORM_PLAYER} element={<ScormPlayer />} />
+            <Route path={XAPI_CONTENT_PLAYER} element={<XapiCourse />}/>
           </Routes>
         </Suspense>
         </>)

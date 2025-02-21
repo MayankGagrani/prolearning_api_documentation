@@ -2,7 +2,7 @@ class ApplicationController < ActionController::Base
   include HttpRequestHelper
   before_action :authenticate_request
   # Disable CSRF for JSON requests
-  protect_from_forgery unless: -> { request.format.json? }
+  skip_before_action :verify_authenticity_token
 
   private
 

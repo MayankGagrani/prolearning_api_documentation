@@ -271,6 +271,17 @@
     height: 40px;
     border: none;
   }
+
+  .empty-library-message {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    font-size: 1.5rem;
+    color: #555;
+    margin-top: -8vh;
+  }
 }
 
 .need-help {
@@ -616,4 +627,40 @@
   flex-grow: 1;
   font-size: 32px;
   font-weight: bold;
+}
+
+.video-container video {
+  width: 100%;
+  height: 90vh;
+}
+
+.scorm-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.iframe-wrapper {
+  flex-grow: 1;
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+#content-frame-scorm {
+  flex-grow: 1;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.hidden-toc {
+  display: none;
+}
+
+#single-content{
+  height: 100vh;
+  padding-bottom: 50px;
+  padding-left: 30px;
+  padding-right: 30px;
 }

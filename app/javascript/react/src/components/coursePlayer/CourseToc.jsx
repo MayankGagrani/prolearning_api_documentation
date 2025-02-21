@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
 import { updateCourseDetails } from '../../redux';
@@ -26,6 +26,11 @@ const CourseToc = (props) => {
             CURRENT_SECTION_ID: e.target.id,
             CURRENT_FILE_PATH: e.target.getAttribute("data-filepath")
         }));
+
+        if (e.target.getAttribute("type") !== "video") {
+            props.setVideoUrl(null);
+        }
+
         navigate(`/course-content/${vbid}/${cid}/${oid}/${e.target.getAttribute("type")}`);
         props.loadContent(e.target.id, cid, oid, e.target.getAttribute("data-filepath"), e.target.getAttribute("type"));
     }
@@ -40,7 +45,7 @@ const CourseToc = (props) => {
                             // const contentUrlPath = `/course-content/${vbid}/${cid}/${oid}/${item.type}`;
                             const filePathUrl = item.content;
                             const contentType = item.type;
-                            const isActive = item.id===currentSectionId? "active" : "disabled";
+                            const isActive = String(section?.id) === String(currentSectionId) ? "active" : "disabled";
 
                             return (
                                 <li className="itemList" key={item.id}>
