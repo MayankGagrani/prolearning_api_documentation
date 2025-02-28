@@ -23,6 +23,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    background-color: var(--vst-theme-6);
     color: #fff;
     padding: 20px 20px;
     border-radius: 0px;
@@ -78,7 +79,7 @@
     width: 80%;
     margin-bottom: 10px;
     a {
-      color: #007fad;
+      color: var(--vst-theme-6);
       text-decoration: none;
       margin: 0px 10px;
       font-size: 14px;
@@ -111,6 +112,7 @@
     transition: none;
     margin: 0 auto;
     margin-bottom: 25px;
+    background-color: var(--vst-theme-6);
     img {
       position: absolute;
       left: 15px;
@@ -156,10 +158,13 @@
   .links-row {
     width: 80%;
     margin-bottom: 20px;
+
+    a{ font-size: 14px;
+    color: var(--vst-theme-6);}
   }
-  .links-row a {
-    font-size: 14px;
-  }
+ 
+   
+  
 }
 
 .d-none{

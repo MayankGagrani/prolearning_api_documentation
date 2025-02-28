@@ -45,7 +45,6 @@ import { Logout } from "../../services/CommonServices";
         <div className="custom-modal">
           <div
             className="modal-header"
-            style={{ backgroundColor: defaultColor }}
           >
             <h5>My Account</h5>
             <button onClick={closeModal}  className="close-btn">
@@ -61,10 +60,10 @@ import { Logout } from "../../services/CommonServices";
                 <p className="user-name">{userName}</p>
                 <p className="user-email">{email}</p>
                 <div className="edit-user">
-                  <a href="#Edit-Profile" style={{ color: defaultColor }}>
+                  <a href="#Edit-Profile">
                     <img src={EditIcon} alt="edit" /> Edit Profile
                   </a>
-                  <a href="#Reset-Password" style={{ color: defaultColor }}>
+                  <a href="#Reset-Password" >
                     <img src={LockIcon} alt="reset" /> Reset Password
                   </a>
                 </div>
@@ -90,7 +89,6 @@ import { Logout } from "../../services/CommonServices";
             <button
               className="btn-logout"
               onClick={confirmLogout}
-              style={{ backgroundColor: defaultColor }}
               data-testid="logout"
               aria-label="Sign out" 
             >
@@ -100,18 +98,18 @@ import { Logout } from "../../services/CommonServices";
             <div className="logout-section">
               <div className="d-flex flex-column align-items-center w-100">
                 <div className="links-row mb-2 d-flex  justify-content-between">
-                  <a href="#CA-Notice" style={{ color: defaultColor }}>
+                  <a href="#CA-Notice" >
                     CA Notice of Collection
                   </a>
-                  <a href="#About-Us" style={{ color: defaultColor }}>
+                  <a href="#About-Us">
                     About Us
                   </a>
-                  <a href="#Privacy-Policy" style={{ color: defaultColor }}>
+                  <a href="#Privacy-Policy">
                     Privacy Policy
                   </a>
                 </div>
                 <div className="links-row d-flex justify-content-center">
-                  <a href="#Cookie-Settings" style={{ color: defaultColor }}>
+                  <a href="#Cookie-Settings">
                     Cookie Settings
                   </a>
                 </div>

@@ -1,3 +1,14 @@
+@import "../../../node_modules/@vitalsource/vst-ui-kit/src/theme-classes/all-themes.scss";
+// @import "../../../node_modules/@vitalsource/vst-ui-kit/src/theme-classes/named-themes/theme-maker.scss";
+@import "../stylesheets/style/theme-switcher.scss";
+ @import "../../../node_modules/@vitalsource/vst-ui-kit/src/colors/all-colors.scss";
+@import "../../../node_modules/@vitalsource/vst-ui-kit/src/components/button.scss";
+@import "../../../node_modules/@vitalsource/vst-ui-kit/src/components/badge.scss";
+@import "../../../node_modules/@vitalsource/vst-ui-kit/src/components/tooltip.scss";
+@import "../../../node_modules/@vitalsource/vst-ui-kit/src/components/switch.scss";
+@import "../../../node_modules/@vitalsource/vst-ui-kit/src/components/accordion.scss";
+@import "../../../node_modules/@vitalsource/vst-ui-kit/src/components/link.scss";
+
 @import "bootstrap/scss/bootstrap";
 @import "../stylesheets/style/global.scss";
 @import "../stylesheets/style/sideBar.scss";

@@ -120,7 +120,7 @@ const MyLibrary = (props) => {
                       alt={`${book.title} cover`}
                     />
                     <div className="free-tag">
-                      <Image src={FreeText} alt="free-tag" />
+                       <p>Free</p>
                     </div>
 
                     <div className="course-body">
