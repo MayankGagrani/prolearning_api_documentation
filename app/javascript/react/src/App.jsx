@@ -67,12 +67,6 @@ const App = () => {
     fetchLoginStatus();
   }, []);
 
-  useEffect(() => {
-    if (colorTheme) {
-      // Update the data-theme attribute to change the theme dynamically
-      document.documentElement.setAttribute("data-theme", colorTheme);
-    }
-  }, [colorTheme]);
 
   const isCoursePage =
     location.pathname.startsWith("/course-content/") ||
@@ -85,7 +79,7 @@ const App = () => {
     <>
       {loggedIn ? (
         !isCoursePage ? (
-          <div className="screens-container">
+          <div className={`screens-container vst-theme-${colorTheme}`}>
             <SideBarContent />
             <div className="screens-section-container">
               <Suspense fallback={<div>Loading...</div>}>
