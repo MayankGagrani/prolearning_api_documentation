@@ -257,13 +257,10 @@
   }
 
   .btn-view-details {
-    border: 2px solid var(--vst-theme-6);
     border-radius: 4px;
     font-size: 16px;
     padding: 6px 19px 6px 19px;
-    color: var(--vst-theme-6);
     height: 40px;
-    background: transparent;
   }
 
   .empty-library-message {
@@ -665,8 +662,6 @@
   border-radius: 4px;
   font-size: 14px;
   padding: 6px 24px 6px 24px;
-  background-color: var(--vst-theme-main);
-  color: white;
   height: 40px;
   border: none;
 }

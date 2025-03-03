@@ -50,6 +50,7 @@ const CoursePlayer = () => {
   const onBackClick = () => {
     navigate("/my-library");
   };
+  
   const onSidebarToggle = () => {
     setSideBarToggle(!sideBarToggle);
   };

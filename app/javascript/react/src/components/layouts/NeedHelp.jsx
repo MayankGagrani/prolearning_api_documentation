@@ -23,7 +23,7 @@ const NeedHelp = () => {
                   personalized assistance to make the most of our platform.
                   We're here to help!
                 </p>
-                <button className="btn-resume">Visit Support</button>
+                <button className="btn-resume vst-button-pill vst-button-size-large">Visit Support</button>
               </div>
             </div>
           </div>

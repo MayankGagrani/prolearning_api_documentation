@@ -23,13 +23,15 @@ const Home = () => {
         </>
       ) : (
         <>
-          {" "}
-          <div id="staticloader">
-            <div className="circle"></div>
-            <div className="circle"></div>
-            <div className="circle"></div>
-            <div className="circle"></div>
-            <div className="circle"></div>
+          <div
+            id="staticloader"
+            className="vst-dot-loader vst-dot-loader-option-3dot  vst-dot-loader-size-large "
+          >
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
           </div>
         </>
       )}
