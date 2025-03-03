@@ -10,13 +10,16 @@ import {
   COURSE_PLAYER,
   SCORM_PLAYER,
   XAPI_CONTENT_PLAYER,
+  SEARCH,
 } from "./services/Routes";
 import { CheckLoggedIn } from "./services/LoginService";
 import { logout, setUserDetails, isLoggedIn, setFirstLogin } from "./redux";
 
+
 // Lazy load components
 const Home = React.lazy(() => import("./components/pages/Home"));
 const MyLibrary = React.lazy(() => import("./components/pages/MyLibrary"));
+const Search = React.lazy(() => import("./components/pages/Search"));
 const CoursePlayer = React.lazy(() =>
   import("./components/coursePlayer/CoursePlayer")
 );
@@ -36,8 +39,6 @@ const App = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const colorTheme = useSelector((state) => state.theme.SELECTED_THEME);
-
-  const [themeName, setThemeName] = useState("");
 
   useEffect(() => {
     const fetchLoginStatus = async () => {
@@ -91,6 +92,7 @@ const App = () => {
                 <Routes>
                   <Route path={HOME} element={<Home />} />
                   <Route path={MY_LIBRARY} element={<MyLibrary />} />
+                  <Route path={SEARCH} element={<Search/>} />
                   <Route path="/" element={<Navigate to={HOME} />} />
                   <Route path="*" element={<PageNotFound />} />
                 </Routes>
