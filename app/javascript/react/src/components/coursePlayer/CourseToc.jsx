@@ -93,7 +93,7 @@ const CourseToc = (props) => {
               const section = sectionData?.find(
                 (sectionItem) => sectionItem.toc_id === item.id
               );
-              if (["html", "scorm", "video"].includes(item.type)) {
+              if (["html", "scorm", "video","pdf","xapi"].includes(item.type)) {
                 // const contentUrlPath = `/course-content/${vbid}/${cid}/${oid}/${item.type}`;
                 const filePathUrl = item.content;
                 const contentType = item.type;

@@ -35,6 +35,9 @@ const CoursePlayer = () => {
             } else if (updatedType === "scorm") {
               iframe.src = responseUrl;
             }
+            else if (updatedType === "xapi") {
+              iframe.src = responseUrl;
+            }       
           }
         })
         .catch((error) => {
