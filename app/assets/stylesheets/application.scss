@@ -1,3 +1,7 @@
+@import "../../../node_modules/@vitalsource/vst-ui-kit/src/theme-classes/all-themes.scss";
+ @import "../../../node_modules/@vitalsource/vst-ui-kit/src/theme-classes/named-themes/theme-maker.scss";
+ @import "../../../node_modules/@vitalsource/vst-ui-kit/src/colors/all-colors.scss";
+@import "../../../node_modules/@vitalsource/vst-ui-kit/src/components/all.scss";
 @import "bootstrap/scss/bootstrap";
 @import "../stylesheets/style/global.scss";
 @import "../stylesheets/style/sideBar.scss";

@@ -6,9 +6,7 @@ import { BrowserRouter as Router } from "react-router-dom";
 import MyLibrary from "../components/pages/MyLibrary";
 import { GetLibrary } from "../services/LibraryService";
 import { Logout } from "../services/CommonServices";
-import { useDispatch } from "react-redux";
 
-// Mock Redux store
 const mockStore = createStore((state) => state, {
   course: {
     VBID: null,
@@ -30,9 +28,16 @@ jest.mock("../services/CommonServices", () => ({
   Logout: jest.fn(),
 }));
 
+const mockDispatch = jest.fn();
 jest.mock("react-redux", () => ({
   ...jest.requireActual("react-redux"),
-  useDispatch: jest.fn(),
+  useDispatch: () => mockDispatch,  // Ensure it always returns the same mock function
+}));
+
+
+jest.mock("react-router-dom", () => ({
+  ...jest.requireActual("react-router-dom"),
+  useNavigate: jest.fn(),
 }));
 
 
@@ -116,19 +121,12 @@ describe("MyLibrary Component", () => {
 
     const bookCard = screen.getByText("React for Beginners").closest("a");
     fireEvent.click(bookCard);
-
+    expect(mockDispatch).toHaveBeenCalled();
   });
 
   it("logs out user if API returns 401", async () => {
-    const mockDispatch = jest.fn();
-    useDispatch.mockReturnValue(mockDispatch);
     GetLibrary.mockRejectedValue({ response: { status: 401 } });
-    try {
-      await GetLibrary();
-    } catch (error) {
-      expect(error.response.status).toBe(401);
-    }
-    expect(GetLibrary).toHaveBeenCalled();
+
     render(
       <Provider store={mockStore}>
         <Router>

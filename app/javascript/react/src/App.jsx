@@ -4,21 +4,41 @@ import { Routes, Route, Navigate, useNavigate } from "react-router-dom";
 
 import ThemeSwitcher from "./theme/ThemSwitcher";
 import SideBarContent from "./components/common/SideBarContent";
-import { LOGIN, HOME, MY_LIBRARY } from "./services/Routes";
+import {
+  HOME,
+  MY_LIBRARY,
+  COURSE_PLAYER,
+  SCORM_PLAYER,
+  XAPI_CONTENT_PLAYER,
+  SEARCH,
+} from "./services/Routes";
 import { CheckLoggedIn } from "./services/LoginService";
-import { logout, setUserDetails, isLoggedIn,setFirstLogin } from "./redux";
-import { Logout } from "./services/CommonServices";
+import { logout, setUserDetails, isLoggedIn, setFirstLogin } from "./redux";
+
 
 // Lazy load components
 const Home = React.lazy(() => import("./components/pages/Home"));
 const MyLibrary = React.lazy(() => import("./components/pages/MyLibrary"));
-const PageNotFound = React.lazy(() => import("./components/pages/PageNotFound"));
+const Search = React.lazy(() => import("./components/pages/Search"));
+const CoursePlayer = React.lazy(() =>
+  import("./components/coursePlayer/CoursePlayer")
+);
+const PageNotFound = React.lazy(() =>
+  import("./components/pages/PageNotFound")
+);
+const ScormPlayer = React.lazy(() =>
+  import("./components/coursePlayer/ScormPlayer")
+);
+const XapiCourse = React.lazy(() =>
+  import("./components/coursePlayer/XapiCourse")
+);
 
 const App = () => {
   const loggedIn = useSelector((state) => state.login.IS_LOGGED_IN);
   const firstLogin = useSelector((state) => state.login.FIRST_LOGIN);
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const colorTheme = useSelector((state) => state.theme.SELECTED_THEME);
 
   useEffect(() => {
     const fetchLoginStatus = async () => {
@@ -42,34 +62,54 @@ const App = () => {
           console.error("Error while fetching login status:", error);
         }
       }
-      document.documentElement.style.setProperty("--my-color", window.myColor);
     };
+
     fetchLoginStatus();
   }, []);
+
+
+  const isCoursePage =
+    location.pathname.startsWith("/course-content/") ||
+    location.pathname.startsWith("/course-sample/") ||
+    location.pathname.startsWith("/scorm-content/") ||
+    location.pathname.startsWith("/course-reader/") ||
+    location.pathname.startsWith("/xapi-content/");
 
   return (
     <>
       {loggedIn ? (
-        <div className="screens-container">
-          <SideBarContent />
-          <div className="screens-section-container">
+        !isCoursePage ? (
+          <div className={`screens-container vst-theme-${colorTheme}`}>
+            <SideBarContent />
+            <div className="screens-section-container">
+              <Suspense fallback={<div>Loading...</div>}>
+                <Routes>
+                  <Route path={HOME} element={<Home />} />
+                  <Route path={MY_LIBRARY} element={<MyLibrary />} />
+                  <Route path={SEARCH} element={<Search/>} />
+                  <Route path="/" element={<Navigate to={HOME} />} />
+                  <Route path="*" element={<PageNotFound />} />
+                </Routes>
+              </Suspense>
+            </div>
+          </div>
+        ) : (
+          <>
             <Suspense fallback={<div>Loading...</div>}>
               <Routes>
-                <Route path={HOME} element={<Home />} />
-                <Route path={MY_LIBRARY} element={<MyLibrary />} />
-                <Route path="/" element={<Navigate to={HOME} />} />
-                <Route path="*" element={<PageNotFound />} />
+                <Route path={COURSE_PLAYER} element={<CoursePlayer />} />
+                <Route path={SCORM_PLAYER} element={<ScormPlayer />} />
+                <Route path={XAPI_CONTENT_PLAYER} element={<XapiCourse />} />
               </Routes>
             </Suspense>
-          </div>
-        </div>
+          </>
+        )
       ) : (
         <div className="screens-container">
-        <Suspense fallback={<div>Loading...</div>}>
-          <Routes>
-          </Routes>
-        </Suspense>
-      </div>
+          <Suspense fallback={<div>Loading...</div>}>
+            <Routes></Routes>
+          </Suspense>
+        </div>
       )}
       <ThemeSwitcher />
     </>

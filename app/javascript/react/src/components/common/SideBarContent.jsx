@@ -10,6 +10,7 @@ import HelpIcon from "../../assests/images/question_circle.svg";
 import FeedbackIcon from "../../assests/images/chat.svg";
 import MyAccountPopup from "../popups/MyAccountPopup";
 
+
 const SideBarContent = () => {
   const sortColorTheme = useSelector((state) => state.theme.COLOR_THEME);
   const { default: defaultColor, lightest, dark, lighter } = sortColorTheme;
@@ -20,8 +21,10 @@ const SideBarContent = () => {
     setShowModal(!showModal);
   };
 
+
+
   return (
-    <div className="sidebar-wrapper border-end" id="sidebar-wrapper">
+    <div className={`sidebar-wrapper border-end `} id="sidebar-wrapper">
       <div className="list-group list-group-flush">
         <div className="vst-logo-wrapper">
           <Image
@@ -35,10 +38,6 @@ const SideBarContent = () => {
         <NavLink
           to="/home"
           className="list-group-item list-group-item-action list-group-item-light p-3"
-          style={({ isActive }) => ({
-            backgroundColor: isActive ? lightest : "transparent",
-            borderRight: isActive ? `8px solid ${defaultColor}` : "none",
-          })}
         >
           <span>
             <Image
@@ -60,10 +59,7 @@ const SideBarContent = () => {
         <NavLink
           to="/search"
           className="list-group-item list-group-item-action list-group-item-light p-3"
-          style={({ isActive }) => ({
-            backgroundColor: isActive ? lightest : "transparent",
-            borderRight: isActive ? `8px solid ${defaultColor}` : "none",
-          })}
+    
         >
           <span>
             <Image
@@ -87,10 +83,7 @@ const SideBarContent = () => {
         <NavLink
           to="/my-library"
           className="list-group-item list-group-item-action list-group-item-light p-3"
-          style={({ isActive }) => ({
-            backgroundColor: isActive ? lightest : "transparent",
-            borderRight: isActive ? `8px solid ${defaultColor}` : "none",
-          })}
+  
         >
           My Library
         </NavLink>

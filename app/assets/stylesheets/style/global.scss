@@ -43,12 +43,7 @@ q:before, q:after {
   height: 100vh;
   padding-right: 0px;
   overflow-y: auto;
-  padding-bottom: 100px;
 }
-
-
-
-
 
 #staticloader {
   display: flex;
@@ -57,77 +52,4 @@ q:before, q:after {
   height: 90vh;
   flex-direction: row;
   background: #fff;
-
-#staticloader-progress {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 282px;
-  flex-direction: row;
-  background: #fff;
-  margin-bottom: 40px;
-}
- .circle,
-#staticloader-progress .circle {
-  width: 18px;
-  height: 18px;
-  border-radius: 12px;
-  margin: 9px;
-  transform-origin: center;
-  display: flex;
-}
-
-@keyframes loadingPulse {
-  0% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  50% {
-    transform: scale(1.2);
-    opacity: 0.6;
-  }
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
-
- .circle:first-child,
-#staticloader-progress .circle:first-child {
-  animation: loadingPulse 1.5s infinite linear;
-  background-color: #ececec;
-}
-
- .circle:nth-child(2),
-#staticloader-progress .circle:nth-child(2) {
-  animation: loadingPulse 1.5s 0.15s infinite linear;
-  background-color: #dadada;
-}
-
- .circle:nth-child(3),
-#staticloader-progress .circle:nth-child(3) {
-  animation: loadingPulse 1.5s 0.3s infinite linear;
-  background-color: #b3b3b3;
-}
-
-.circle:nth-child(4),
-#staticloader-progress .circle:nth-child(4) {
-  animation: loadingPulse 1.5s 0.45s infinite linear;
-  background-color: #949494;
-}
-
- .circle:last-child,
-#staticloader-progress .circle:last-child {
-  animation: loadingPulse 1.5s 0.6s infinite linear;
-  background-color: #757575;
-}
-}
-.btn-resume {
-  border-radius: 4px;
-  font-size: 14px;
-  padding: 6px 24px 6px 24px;
-  background-color: #007fad;
-  color: white;
-  height: 40px;
-  border: none;
 }
