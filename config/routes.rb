@@ -38,6 +38,8 @@ Rails.application.routes.draw do
           get :refresh_license_cache, to: "users#refresh_user_license_cache", as: :refresh_license_cache
         end
       end
+
+      get "bookshelf_redirect/:vbid", to: "course_reader#bookshelf_redirect", as: "bookshelf_redirect"
     end
   end
   get "service/status", to: "home#status"
