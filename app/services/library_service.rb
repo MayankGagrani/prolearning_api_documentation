@@ -23,10 +23,14 @@ class LibraryService
       licenses = fetch_licenses
       isbn_array = parse_licenses(licenses)
 
-      isbns = Rails.cache.fetch(@license_cache_key, expires_in: CACHE_EXPIRATION) do
-        isbn_array.map { |data| data[:vbid] if data[:kind] == "SCORM" && data[:type] == "online" }&.compact
+      if isbn_array.blank?
+        isbns = []
+      else
+        isbns = Rails.cache.fetch(@license_cache_key, expires_in: CACHE_EXPIRATION) do
+          isbn_array.map { |data| data[:vbid] if data[:kind] == "SCORM" && data[:type] == "online" }&.compact
+        end
+        handle_books(isbns, isbn_array)
       end
-      handle_books(isbns, isbn_array)
     end
 
     Book.where(vbid: isbns)
@@ -78,7 +82,7 @@ class LibraryService
 
     unless doc.xpath("//license").any?
       Rails.logger.error I18n.t("licenses.no_license_found")
-      raise I18n.t("licenses.no_license_found")
+      return nil
     end
 
     doc.xpath("//license").map do |license|
