@@ -69,12 +69,7 @@ module Api
       def fetch_content_metadata
         # Code to fetch metadata/package json for a specific book
         begin
-        package_json = GcsPackageService.fetch_package_json(@book.vbid)
-
-        if @book.sections.empty? || new_sections_added?(package_json, @book.sections)
-          toc_data = package_json["course_details"]["toc"].map { |section| { toc_id: section["id"], type: section["type"] } }
-          @book.create_sections_from_toc(toc_data)
-        end
+        package_json = get_package_json_and_section
         render json: { package_json: package_json, sections: @book.sections }
         rescue StandardError => e
           render json: { error: I18n.t("book.package_json_not_found") }, status: :internal_server_error
@@ -84,12 +79,7 @@ module Api
       def fetch_content_metadata_with_progress
         # Code to fetch metadata/package json for a specific book with progress
         begin
-        package_json = GcsPackageService.fetch_package_json(@book.vbid)
-
-        if @book.sections.empty? || new_sections_added?(package_json, @book.sections)
-          toc_data = package_json["course_details"]["toc"].map { |section| { toc_id: section["id"], type: section["type"] } }
-          @book.create_sections_from_toc(toc_data)
-        end
+        package_json = get_package_json_and_section
 
         service = UserActivities::UserActivityService.new(@current_user)
         book_progress = service.calculate_book_progress(@book)
@@ -164,6 +154,16 @@ module Api
             module_complete: module_complete_status
           )
         end
+      end
+
+      def get_package_json_and_section
+        package_json = GcsPackageService.fetch_package_json(@book.vbid)
+
+        if @book.sections.empty? || new_sections_added?(package_json, @book.sections)
+          toc_data = package_json["course_details"]["toc"].map { |section| { toc_id: section["id"], type: section["type"] } }
+          @book.create_sections_from_toc(toc_data)
+        end
+        package_json
       end
 
       def set_book
