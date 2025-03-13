@@ -353,6 +353,65 @@ RSpec.describe Api::V1::BooksController, type: :request do
     end
   end
 
+  describe 'GET /api/v1/books/:vbid/content_with_progress' do
+    context 'when content and progress is successfully fetched' do
+      before do
+        allow(GcsPackageService).to receive(:fetch_package_json).with(book.vbid).and_return(package_json)
+      end
+
+      it 'creates sections if none exist' do
+        expect(book.sections).to be_empty
+
+        get "/api/v1/#{book.vbid}/content_with_progress"
+
+        expect(response).to have_http_status(:ok)
+        data = JSON.parse(response.body)
+        expect(data['package_json']).to eq(package_json)
+        expect(data['sections'].size).to eq(sections_data.size)
+        expect(book.sections.pluck(:toc_id)).to match_array(sections_data.map { |s| s[:toc_id] })
+      end
+
+      it 'updates sections if new sections are added' do
+        book.create_sections_from_toc([ { toc_id: "section1", type: "chapter" } ])
+        expect(book.sections.size).to eq(1)
+        user_activity = create(:user_activity, user: current_user, section: book.sections.first, progress_percentage: 80)
+        get "/api/v1/#{book.vbid}/content_with_progress"
+
+        expect(response).to have_http_status(:ok)
+        data = JSON.parse(response.body)
+        expect(data['sections'].size).to eq(sections_data.size)
+        expect(book.sections.pluck(:toc_id)).to match_array(sections_data.map { |s| s[:toc_id] })
+        expect(data['book_progress']['user_activities'].first['progress_percentage']).to eq(80)
+      end
+
+      it 'does not update sections if no new sections are added' do
+        book.create_sections_from_toc(sections_data)
+        expect(book.sections.size).to eq(sections_data.size)
+
+        get "/api/v1/#{book.vbid}/content_with_progress"
+
+        expect(response).to have_http_status(:ok)
+        data = JSON.parse(response.body)
+        expect(data['sections'].size).to eq(sections_data.size)
+        expect(book.sections.pluck(:toc_id)).to match_array(sections_data.map { |s| s[:toc_id] })
+      end
+    end
+
+    context 'when an error occurs during metadata fetch' do
+      before do
+        allow(GcsPackageService).to receive(:fetch_package_json).with(book.vbid).and_raise(StandardError)
+      end
+
+      it 'returns an internal server error' do
+        get "/api/v1/#{book.vbid}/content_with_progress"
+
+        expect(response).to have_http_status(:internal_server_error)
+        data = JSON.parse(response.body)
+        expect(data['error']).to eq(I18n.t('book.package_json_not_found'))
+      end
+    end
+  end
+
   describe 'GET /api/v1/books/vbid/progress for retrieving user book progress' do
     let(:current_user) { create(:user) }
     let(:book) { create(:book) }
