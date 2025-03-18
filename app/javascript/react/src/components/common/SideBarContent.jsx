@@ -24,7 +24,7 @@ const SideBarContent = () => {
 
 
   return (
-    <div className={`sidebar-wrapper border-end `} id="sidebar-wrapper">
+    <div className="sidebar-wrapper border-end" id="sidebar-wrapper">
       <div className="list-group list-group-flush">
         <div className="vst-logo-wrapper">
           <Image

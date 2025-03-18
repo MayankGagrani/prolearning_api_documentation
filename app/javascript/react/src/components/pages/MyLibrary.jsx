@@ -3,7 +3,6 @@ import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { GetLibrary } from "../../services/LibraryService";
 import { Image } from "react-bootstrap";
-import FreeText from "../../assests/images/Free-text.svg";
 import { Logout } from "../../services/CommonServices";
 import { setCourseDetails, setSelectedVBID } from "../../redux";
 import axios from "axios";
@@ -31,6 +30,13 @@ const MyLibrary = (props) => {
   };
 
   useEffect(() => {
+    localStorage.setItem("sections_id", null);
+    localStorage.setItem("scormUrl", null);
+    localStorage.removeItem("contentUrl");
+    localStorage.setItem("urlhref", null);
+    localStorage.setItem("scoredata", "{}");
+    localStorage.setItem("sectionsDataUpdated", null);
+    localStorage.removeItem("scoredara");
     fetchBooks();
   }, []);
 
@@ -38,11 +44,44 @@ const MyLibrary = (props) => {
     dispatch(setSelectedVBID(vbid));
     if (vbid) {
       axios
-        .request(`${CONTENT_URL}/${vbid}/content`)
+        .request(`${CONTENT_URL}/${vbid}/content_with_progress`)
         .then((response) => {
           const data = response.data.package_json;
           const sections = response.data.sections;
+          const userActivities = response.data?.book_progress?.user_activities;
           const currentSectionId = sections[0].id; //check whether this is correct for selected toc
+          let sectionOffsetMap = {};
+          let sectionScrollPositionMap = {};
+          let sectionCompletedTimeMap = {};
+          if (Array.isArray(userActivities)) {
+            userActivities.forEach((activity) => {
+              if (
+                activity.extra_activities &&
+                (activity.extra_activities.offset !== undefined ||
+                  activity.extra_activities.offset !== null)
+              ) {
+                sectionOffsetMap[activity.section_id] =
+                  activity.extra_activities.offset;
+              }
+
+              if (
+                activity.extra_activities &&
+                (activity.extra_activities.scrollPosition !== undefined ||
+                  activity.extra_activities.scrollPosition !== null)
+              ) {
+                sectionScrollPositionMap[activity.section_id] =
+                  activity.extra_activities.scrollPosition;
+              }
+              if (
+                activity.extra_activities &&
+                (activity.extra_activities.completedTime !== undefined ||
+                  activity.extra_activities.completedTime !== null)
+              ) {
+                sectionCompletedTimeMap[activity.section_id] =
+                  activity.extra_activities.completedTime;
+              }
+            });
+          }
 
           const courseData = {
             TOC: data.course_details.toc,
@@ -54,14 +93,21 @@ const MyLibrary = (props) => {
             CURRENT_FILE_PATH: data.course_details.toc[0]?.content,
             CURRENT_TYPE: data.course_details.toc[0]?.type,
             CURRENT_SECTION_ID: currentSectionId,
+            SECTION_OFFSET: sectionOffsetMap,
+            SECTION_SCROLL_POSITION: sectionScrollPositionMap,
+            SECTION_COMPLETED_TIME: sectionCompletedTimeMap,
           };
+
+          localStorage.setItem("sections_id", currentSectionId);
           dispatch(setCourseDetails(courseData));
+
           selectCourseReader(
             vbid,
             response.data.package_json.reader,
             data.cid,
             data.oid,
-            data.course_details.toc[0]?.type
+            data.course_details.toc[0]?.type,
+            currentSectionId
           );
         })
         .catch((error) => {
@@ -79,7 +125,8 @@ const MyLibrary = (props) => {
     courseReader,
     courseCid,
     courseOid,
-    type
+    type,
+    currentSectionId
   ) => {
     if (courseReader && courseCid && courseOid && type) {
       if (

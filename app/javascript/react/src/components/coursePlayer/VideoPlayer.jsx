@@ -1,48 +1,156 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from "react";
+import axios from "axios";
+import { USER_ACTIVITY_URL } from "../../services/APIService";
+import { useSelector } from "react-redux";
 
 const VideoPlayer = (props) => {
-    const videoRef = useRef(null);
-    const [lastTime, setLastTime] = useState(0);
+  const videoRef = useRef(null);
+  const currentSectionId = useSelector(
+    (state) => state.course.COURSE_DETAILS?.CURRENT_SECTION_ID
+  );
 
-    useEffect(() => {
-        const video = videoRef.current;
-        if (!video) return;
-        const handleTimeUpdate = () => {
-            if (video.currentTime > lastTime + 1) {
-                video.currentTime = lastTime;
-            } else {
-                setLastTime(video.currentTime);
-            }
-        };
-        video.addEventListener('timeupdate', handleTimeUpdate);
-        return () => {
-            video.removeEventListener('timeupdate', handleTimeUpdate);
-        };
-    }, [lastTime]);
+  const currentTocType = useSelector(
+    (state) => state.course.COURSE_DETAILS?.CURRENT_TYPE
+  );
 
-    useEffect(() => {
-        const video = videoRef.current;
-        if (video) {
-            video.src = props.videoUrl;
-            video.load();
-            setLastTime(0);
-        }
-    }, [props.videoUrl]);
+  const sectionOffsetMapData = useSelector(
+    (state) => state.course.COURSE_DETAILS?.SECTION_OFFSET
+  );
 
-    return (
-        <div className="video-container">
-            <video
-                ref={videoRef}
-                controls
-                playsInline
-                controlsList="nodownload"
-                disablePictureInPicture
-                data-testid="video-player"
-            >
-                <source src={props.videoUrl} type="video/mp4" />
-            </video>
-        </div>
+  const sectionCompletedTimeData = useSelector(
+    (state) => state.course.COURSE_DETAILS?.SECTION_COMPLETED_TIME
+  );
+
+  const currentSectionIdRef = useRef(currentSectionId);
+  const currentTocTypeRef = useRef(currentTocType);
+  const [offset, setOffset] = useState(62.55);
+  let timeCompleted =
+    sectionCompletedTimeData[currentSectionIdRef.current] || 0;
+
+  useEffect(() => {
+    currentSectionIdRef.current = currentSectionId;
+    currentTocTypeRef.current = currentTocType;
+  }, [currentSectionId, currentTocType]);
+
+  useEffect(() => {
+    setOffset(sectionOffsetMapData[currentSectionIdRef.current] || 62.55);
+  }, [sectionOffsetMapData, currentSectionId]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.currentTime = timeCompleted;
+    let lastTime = video.currentTime;
+    let lastTarckedTime = video.currentTime;
+    const circle = document.getElementById(
+      `circle-progress-${currentSectionIdRef.current}`
     );
-}
+    const statusIcon = document.getElementById(
+      `image-${currentSectionIdRef.current}`
+    );
+    const circleWrapper = document.getElementById(
+      `circle-container-${currentSectionIdRef.current}`
+    );
 
-export default VideoPlayer
+    if (!circle) {
+      console.error(
+        `Circle with id 'circle-progress-${currentSectionIdRef.current}' not found.`
+      );
+      return;
+    }
+
+    const radius = circle.r.baseVal.value;
+    const circumference = 2 * Math.PI * radius;
+    const handleTimeUpdate = () => {
+      const duration = Math.floor(video.duration);
+      let currentTime = Math.floor(video.currentTime);
+      if (currentTime > lastTime + 1) {
+        currentTime = lastTime;
+        video.currentTime = currentTime;
+      } else {
+        lastTime = currentTime;
+      }
+
+      if (
+        (currentTime > 0 &&
+          currentTime % 10 === 0 &&
+          currentTime !== lastTarckedTime) ||
+        currentTime === duration
+      ) {
+        const progressPercentage = (currentTime / duration) * 100;
+        const updated_offset =
+          circumference - (progressPercentage / 100) * circumference;
+        if (updated_offset < 62.55 && offset > updated_offset) {
+          circle.style.strokeDashoffset = updated_offset;
+          setOffset(updated_offset);
+          sectionOffsetMapData[currentSectionIdRef.current] = updated_offset;
+          updateProgress(currentTime, progressPercentage, updated_offset);
+        }
+        lastTarckedTime = currentTime;
+      }
+    };
+
+    const handleVideoEnd = () => {
+      circle.style.transition = "none";
+      if (statusIcon) {
+        statusIcon.classList.remove("completed");
+        statusIcon.classList.add("Progress");
+        circleWrapper.classList.remove("circle-container");
+        circleWrapper.classList.add("completed");
+      }
+      updateProgress(video.duration, 100, 0);
+    };
+
+    video.addEventListener("timeupdate", handleTimeUpdate);
+    video.addEventListener("ended", handleVideoEnd);
+    return () => {
+      video.removeEventListener("timeupdate", handleTimeUpdate);
+      video.removeEventListener("ended", handleVideoEnd);
+    };
+  }, [props.videoUrl, timeCompleted]);
+
+  const updateProgress = (currentTime, progressPercentage, offset) => {
+    const data = {
+      content_type: currentTocTypeRef.current,
+      section_id: currentSectionIdRef.current,
+      activity_data: {
+        progress_percentage: progressPercentage,
+        score_value: progressPercentage,
+        completion_state: progressPercentage > 96 ? "completed" : "incompleted",
+        time_spent: 600,
+        extra_data: {
+          raw_score: progressPercentage,
+          watched_percentage: progressPercentage,
+          completedTime: currentTime,
+          offset: offset,
+        },
+      },
+    };
+    axios.post(USER_ACTIVITY_URL, data);
+  };
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (video) {
+      video.src = props.videoUrl;
+      video.load();
+    }
+  }, [props.videoUrl]);
+
+  return (
+    <div className="video-container">
+      <video
+        ref={videoRef}
+        controls
+        playsInline
+        controlsList="nodownload"
+        disablePictureInPicture
+        data-testid="video-player"
+      >
+        <source src={props.videoUrl} type="video/mp4" />
+      </video>
+    </div>
+  );
+};
+
+export default VideoPlayer;

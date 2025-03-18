@@ -9,7 +9,7 @@ const Search = () => {
         style={{ display: "flex", flexDirection: "column", height: "100%"}}
       >
         <div style={{ height: "20%", background: "linear-gradient(269deg, #002244 .23%, #24386e 70.76%)" , position:'relative'}}>
-          <div class="search">
+          <div className="search">
             <input
               placeholder="Search by ISBN, title, author or publisher..."
               type="search"
