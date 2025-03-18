@@ -76,10 +76,10 @@ const App = () => {
     location.pathname.startsWith("/xapi-content/");
 
   return (
-    <>
+    <div className={`vst-theme-${colorTheme}`}>
       {loggedIn ? (
         !isCoursePage ? (
-          <div className={`screens-container vst-theme-${colorTheme}`}>
+          <div className="screens-container">
             <SideBarContent />
             <div className="screens-section-container">
               <Suspense fallback={<div>Loading...</div>}>
@@ -112,7 +112,7 @@ const App = () => {
         </div>
       )}
       <ThemeSwitcher />
-    </>
+    </div>
   );
 };
 
