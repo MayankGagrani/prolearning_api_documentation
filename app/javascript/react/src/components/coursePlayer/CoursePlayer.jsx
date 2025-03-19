@@ -1,20 +1,15 @@
 import React, { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import CourseToc from "./CourseToc";
 import { CONTENT_URL } from "../../services/APIService";
 import axios from "axios";
 import { Logout } from "../../services/CommonServices";
-import backButton from "../../assests/images/small_left.svg";
 import { useSelector } from "react-redux";
 import VideoPlayer from "./VideoPlayer";
 import { USER_ACTIVITY_URL } from "../../services/APIService";
 import BackNavigate from "./BackNavigate";
 
-import CourseScormLoad from "../javascript/CourseScormLoad";
-
 const CoursePlayer = () => {
   const iframeRef = useRef(null);
-  const navigate = useNavigate();
   const [sideBarToggle, setSideBarToggle] = useState(false);
   const courseTitle = useSelector((state) => state.course.COURSE_DETAILS.TITLE);
   const tocLength = useSelector(
@@ -119,7 +114,19 @@ const CoursePlayer = () => {
       const radius = circle.r.baseVal.value;
       const circumference = 2 * Math.PI * radius;
 
+      if (scrollableHeight === 0) {
+        circle.style.transition = "none";
+        if (statusIcon) {
+          statusIcon.classList.remove("completed");
+          statusIcon.classList.add("Progress");
+          circleWrapper.classList.remove("circle-container");
+          circleWrapper.classList.add("completed");
+        }
+        UpdateHtmlProgress(100, 0, 0);
+      }
+
       iframeWindow.addEventListener("scroll", () => {
+        console.log("scrolling");
         if (scrollPosition > iframeWindow.scrollY) return;
         clearTimeout(scrolltimeout);
         scrolltimeout = setTimeout(() => {

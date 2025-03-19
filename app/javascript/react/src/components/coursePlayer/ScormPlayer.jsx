@@ -1,10 +1,8 @@
-import React, { use, useEffect } from "react";
+import React, { useEffect } from "react";
 import { useSelector } from "react-redux";
 import { CONTENT_URL } from "../../services/APIService";
 import axios from "axios";
 import { Logout } from "../../services/CommonServices";
-import backButton from "../../assests/images/small_left.svg";
-import { useNavigate } from "react-router-dom";
 import BackNavigate from "./BackNavigate";
 
 const ScormPlayer = () => {
@@ -14,10 +12,6 @@ const ScormPlayer = () => {
     (state) => state.course.COURSE_DETAILS?.CURRENT_FILE_PATH
   );
   const courseTitle = useSelector((state) => state.course.COURSE_DETAILS.TITLE);
-  const navigate = useNavigate();
-  const currentSectionId = useSelector(
-    (state) => state.course.COURSE_DETAILS?.CURRENT_SECTION_ID
-  );
 
   function loadjquery(src, callback) {
     var script = document.createElement("script");
@@ -68,10 +62,6 @@ const ScormPlayer = () => {
         });
     }
   }, [oid, cid, currentFilePath]);
-
-  const onBackClick = () => {
-    navigate("/my-library");
-  };
 
   return (
     <>
