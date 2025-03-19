@@ -8,6 +8,7 @@ import backButton from "../../assests/images/small_left.svg";
 import { useSelector } from "react-redux";
 import VideoPlayer from "./VideoPlayer";
 import { USER_ACTIVITY_URL } from "../../services/APIService";
+import BackNavigate from "./BackNavigate";
 
 import CourseScormLoad from "../javascript/CourseScormLoad";
 
@@ -49,7 +50,7 @@ const CoursePlayer = () => {
 
   const loadContent = (sectionId, cid, oid, file_path, updatedType) => {
     const url = `${CONTENT_URL}/${oid}/${cid}/protected/${file_path}`;
-     localStorage.setItem("type", updatedType);
+    localStorage.setItem("type", updatedType);
     if (updatedType === "video") {
       setVideoUrl(url);
     } else if (
@@ -68,12 +69,10 @@ const CoursePlayer = () => {
             if (updatedType !== "scorm") {
               iframe.onload = function () {
                 if (updatedType === "html") {
-                  handleHtmlContent(iframe,sectionId);
+                  handleHtmlContent(iframe, sectionId);
                 }
-               
               };
             } else if (updatedType === "scorm") {
-        
               handleScormContent(iframe, sectionId);
             }
           }
@@ -153,7 +152,8 @@ const CoursePlayer = () => {
               circumference - (progressPercentage / 100) * circumference;
             if (updated_offset < 62.55) {
               circle.style.strokeDashoffset = updated_offset;
-              sectionOffsetMapData[currentSectionIdRef.current] = updated_offset;
+              sectionOffsetMapData[currentSectionIdRef.current] =
+                updated_offset;
 
               UpdateHtmlProgress(
                 progressPercentage,
@@ -203,7 +203,7 @@ const CoursePlayer = () => {
           }
         });
     }
-  }
+  };
   function loadjquery(src, callback) {
     var script = document.createElement("script");
     script.src = src;
@@ -233,9 +233,6 @@ const CoursePlayer = () => {
       }, 1000);
     });
   };
-  const onBackClick = () => {
-    navigate("/my-library");
-  };
 
   const onSidebarToggle = () => {
     setSideBarToggle(!sideBarToggle);
@@ -243,17 +240,7 @@ const CoursePlayer = () => {
 
   return (
     <>
-      <div className="back-button-nav">
-        <button
-          className="back-button vst-button-size-large vst-button-variant-naked  vst-button-rectangle"
-          onClick={onBackClick}
-        >
-          <img src={backButton} alt="Back" className="back-icon" />
-          Back
-        </button>
-
-        <h1 className="course-title">{courseTitle}</h1>
-      </div>
+      <BackNavigate courseTitle={courseTitle} />
       <div className={tocLength >= 1 ? "component-container" : ""}>
         <div className={tocLength >= 1 ? "content-frame" : ""}>
           <div className="content">

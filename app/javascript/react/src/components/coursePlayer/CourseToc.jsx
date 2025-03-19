@@ -152,8 +152,6 @@ const CourseToc = (props) => {
       e.target.getAttribute("type")
     );
   };
-  console.log("props", props);
-  console.log("tocData", tocData);
 
   const toggleSubsections = (sectionId) => {
     setExpandedSections((prev) => ({

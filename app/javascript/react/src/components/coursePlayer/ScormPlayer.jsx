@@ -5,7 +5,7 @@ import axios from "axios";
 import { Logout } from "../../services/CommonServices";
 import backButton from "../../assests/images/small_left.svg";
 import { useNavigate } from "react-router-dom";
-import { ScormLoad } from "../javascript/ScormLoad";
+import BackNavigate from "./BackNavigate";
 
 const ScormPlayer = () => {
   const oid = useSelector((state) => state.course.COURSE_DETAILS?.OID);
@@ -75,15 +75,7 @@ const ScormPlayer = () => {
 
   return (
     <>
-      <div className="back-button-nav">
-        <button
-          className="back-button vst-button-size-large vst-button-variant-naked  vst-button-rectangle"
-          onClick={onBackClick}
-        >
-          <img src={backButton} alt="Back" className="back-icon" />
-          Back
-        </button>
-      </div>
+      <BackNavigate courseTitle={courseTitle} />
       <div className="scorm-container">
         <div className="iframe-wrapper">
           <iframe
