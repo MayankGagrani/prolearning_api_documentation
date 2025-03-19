@@ -83,7 +83,6 @@ const VideoPlayer = (props) => {
         if (updated_offset < 62.55 && offset > updated_offset) {
           circle.style.strokeDashoffset = updated_offset;
           setOffset(updated_offset);
-          sectionOffsetMapData[currentSectionIdRef.current] = updated_offset;
           updateProgress(currentTime, progressPercentage, updated_offset);
         }
         lastTarckedTime = currentTime;

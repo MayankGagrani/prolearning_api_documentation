@@ -84,18 +84,18 @@ const MyLibrary = (props) => {
           }
 
           const courseData = {
-            TOC: data.course_details.toc,
-            TITLE: data.course_details.title,
-            OID: data.oid,
-            CID: data.cid,
-            SECTIONS: sections,
-            COURSE_TYPE: data.reader,
-            CURRENT_FILE_PATH: data.course_details.toc[0]?.content,
-            CURRENT_TYPE: data.course_details.toc[0]?.type,
-            CURRENT_SECTION_ID: currentSectionId,
-            SECTION_OFFSET: sectionOffsetMap,
-            SECTION_SCROLL_POSITION: sectionScrollPositionMap,
-            SECTION_COMPLETED_TIME: sectionCompletedTimeMap,
+            TOC: data.course_details.toc || [],
+            TITLE: data.course_details.title || "",
+            OID: data.oid || "",
+            CID: data.cid || "",
+            SECTIONS: sections || [],
+            COURSE_TYPE: data.reader || "",
+            CURRENT_FILE_PATH: data.course_details.toc[0]?.content || "",
+            CURRENT_TYPE: data.course_details.toc[0]?.type || "",
+            CURRENT_SECTION_ID: currentSectionId || "",
+            SECTION_OFFSET: sectionOffsetMap || {},
+            SECTION_SCROLL_POSITION: sectionScrollPositionMap || {},
+            SECTION_COMPLETED_TIME: sectionCompletedTimeMap || {},
           };
 
           localStorage.setItem("sections_id", currentSectionId);

@@ -164,9 +164,6 @@ const CoursePlayer = () => {
               circumference - (progressPercentage / 100) * circumference;
             if (updated_offset < 62.55) {
               circle.style.strokeDashoffset = updated_offset;
-              sectionOffsetMapData[currentSectionIdRef.current] =
-                updated_offset;
-
               UpdateHtmlProgress(
                 progressPercentage,
                 updated_offset,
