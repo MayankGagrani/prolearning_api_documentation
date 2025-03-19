@@ -16,6 +16,7 @@ const CoursePlayer = () => {
     (state) => state.course.COURSE_DETAILS?.TOC?.length || 0
   );
   const [videoUrl, setVideoUrl] = useState(null);
+  const [loading, setLoading] = useState(false); // Loader state
 
   const sectionOffsetMapData = useSelector(
     (state) => state.course.COURSE_DETAILS?.SECTION_OFFSET
@@ -46,8 +47,10 @@ const CoursePlayer = () => {
   const loadContent = (sectionId, cid, oid, file_path, updatedType) => {
     const url = `${CONTENT_URL}/${oid}/${cid}/protected/${file_path}`;
     localStorage.setItem("type", updatedType);
+    setLoading(true); // Start loader when content starts loading
     if (updatedType === "video") {
       setVideoUrl(url);
+      setLoading(false); // Hide loader once video URL is set
     } else if (
       updatedType === "html" ||
       updatedType === "scorm" ||
@@ -56,6 +59,7 @@ const CoursePlayer = () => {
       axios
         .request(url)
         .then((response) => {
+          // Hide loader once the response is received
           if (response.status === 200) {
             const iframe = document.getElementById("content-iframe-course");
             const responseUrl = response.config.url;
@@ -73,6 +77,7 @@ const CoursePlayer = () => {
           }
         })
         .catch((error) => {
+          setLoading(false); // Hide loader if there's an error
           if (error.response?.status === 401) {
             Logout();
           } else {
@@ -83,6 +88,7 @@ const CoursePlayer = () => {
   };
 
   const handleHtmlContent = (iframe, sectionId) => {
+    setLoading(false);
     try {
       const iframeWindow = iframe.contentWindow;
       const iframeDocument = iframeWindow.document;
@@ -126,7 +132,6 @@ const CoursePlayer = () => {
       }
 
       iframeWindow.addEventListener("scroll", () => {
-        console.log("scrolling");
         if (scrollPosition > iframeWindow.scrollY) return;
         clearTimeout(scrolltimeout);
         scrolltimeout = setTimeout(() => {
@@ -236,6 +241,7 @@ const CoursePlayer = () => {
 
       // Load courseScorm.js after jQuery is loaded
       setTimeout(function () {
+        setLoading(false);
         loadScript("/javascript/courseScorm.js");
       }, 1000);
     });
@@ -268,41 +274,53 @@ const CoursePlayer = () => {
                   : "content-wrapper"
               }
             >
-              {videoUrl ? (
+              {loading && (
+                <div
+                  id="staticloader"
+                  className="vst-dot-loader vst-dot-loader-option-3dot  vst-dot-loader-size-large "
+                >
+                  <div></div>
+                  <div></div>
+                  <div></div>
+                  <div></div>
+                  <div></div>
+                </div>
+              )}
+
+              {videoUrl && (
                 <VideoPlayer
                   videoUrl={videoUrl}
                   currentTocType={currentTocTypeRef.current}
                   currentSectionId={currentSectionIdRef.current}
                 />
-              ) : (
-                <>
-                  <iframe
-                    ref={iframeRef}
-                    id="content-iframe-course"
-                    style={{
-                      width: "100%",
-                      height: "100%",
-                    }}
-                    src=""
-                  />
-
-                  <div
-                    id="scormdebug"
-                    style={{
-                      width: "50%",
-                      height: "50%",
-                      position: "absolute",
-                      display: "none",
-                      top: "0",
-                      left: "0",
-                      overflowX: "scroll",
-                      border: "1px solid black",
-                    }}
-                  >
-                    DEBUG
-                  </div>
-                </>
               )}
+              <>
+                <iframe
+                  ref={iframeRef}
+                  id="content-iframe-course"
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                  }}
+                  src=""
+                />
+
+                <div
+                  id="scormdebug"
+                  style={{
+                    width: "50%",
+                    height: "50%",
+                    position: "absolute",
+                    display: "none",
+                    top: "0",
+                    left: "0",
+                    overflowX: "scroll",
+                    border: "1px solid black",
+                  }}
+                >
+                  DEBUG
+                </div>
+              </>
             </div>
           </div>
         </div>

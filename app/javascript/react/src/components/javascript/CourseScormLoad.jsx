@@ -5,7 +5,6 @@ const CourseScormLoad = (iframeUrl, CurrentSectionId) => {
   let __DEBUG = true; // Set to false in production
   // General Debugging Function
   function logDebug(message) {
-    // console.log(message);
     try {
       document.getElementById("scormdebug").innerHTML += "<br/>" + message;
     } catch (e) {
@@ -287,14 +286,6 @@ const CourseScormLoad = (iframeUrl, CurrentSectionId) => {
     const id = url.hash.substring(1); // Get the ID from the hash
     const item = window.manifest.getItemById(id);
     const resource = window.manifest.getResourceById(id);
-
-    // console.log("item", item);
-    // console.log("resource", resource);
-    // console.log("id", id);
-    // console.log("url", url);
-    // console.log("urlhref", urlhref);
-    // console.log("contentUrlScorm", contentUrlScorm);
-    // console.log("setUrlHash", setUrlHash);
     if (resource != null) {
       const protectedContentIndex = contentUrlScorm.indexOf("/protected/");
       const basePath = contentUrlScorm.substring(

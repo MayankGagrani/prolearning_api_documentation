@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { CONTENT_URL } from "../../services/APIService";
 import axios from "axios";
@@ -8,6 +8,7 @@ import BackNavigate from "./BackNavigate";
 const ScormPlayer = () => {
   const oid = useSelector((state) => state.course.COURSE_DETAILS?.OID);
   const cid = useSelector((state) => state.course.COURSE_DETAILS?.CID);
+  const [loading, setLoading] = useState(false); // Loader state
   const currentFilePath = useSelector(
     (state) => state.course.COURSE_DETAILS?.CURRENT_FILE_PATH
   );
@@ -30,6 +31,7 @@ const ScormPlayer = () => {
   }
 
   useEffect(() => {
+    setLoading(true);
     if (oid && cid && currentFilePath) {
       const url = `${CONTENT_URL}/${oid}/${cid}/protected/${currentFilePath}`;
       axios
@@ -44,9 +46,10 @@ const ScormPlayer = () => {
               loadjquery("/javascript/jquery-3.2.1.min.js", function () {
                 // jQuery is now available
                 iframe.src = responseUrl;
+
                 // Load courseScorm.js after jQuery is loaded
                 setTimeout(function () {
-                  // ScormLoad(iframe.src ,currentSectionId);
+                  setLoading(false);
                   loadScript("/javascript/scorm.js");
                 }, 1000);
               });
@@ -65,6 +68,19 @@ const ScormPlayer = () => {
 
   return (
     <>
+   
+      {loading && (
+        <div
+          id="staticloader"
+          className="vst-dot-loader vst-dot-loader-option-3dot  vst-dot-loader-size-large "
+        >
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+        </div>
+      )}
       <BackNavigate courseTitle={courseTitle} />
       <div className="scorm-container">
         <div className="iframe-wrapper">
