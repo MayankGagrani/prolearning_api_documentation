@@ -1,7 +1,8 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import axios from "axios";
 import { USER_ACTIVITY_URL } from "../../services/APIService";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { updateCourseDetails } from "../../redux";
 
 const VideoPlayer = (props) => {
   const videoRef = useRef(null);
@@ -20,12 +21,11 @@ const VideoPlayer = (props) => {
   const sectionCompletedTimeData = useSelector(
     (state) => state.course.COURSE_DETAILS?.SECTION_COMPLETED_TIME
   );
+  const courseDetails = useSelector((state) => state.course.COURSE_DETAILS);
 
   const currentSectionIdRef = useRef(currentSectionId);
   const currentTocTypeRef = useRef(currentTocType);
-  const [offset, setOffset] = useState(62.55);
-  let timeCompleted =
-    sectionCompletedTimeData[currentSectionIdRef.current] || 0;
+  const dispatch = useDispatch();
 
   useEffect(() => {
     currentSectionIdRef.current = currentSectionId;
@@ -33,10 +33,17 @@ const VideoPlayer = (props) => {
   }, [currentSectionId, currentTocType]);
 
   useEffect(() => {
-    setOffset(sectionOffsetMapData[currentSectionIdRef.current] || 62.55);
-  }, [sectionOffsetMapData, currentSectionId]);
+    const video = videoRef.current;
+    if (video) {
+      video.src = props.videoUrl;
+      video.load();
+    }
+  }, [props.videoUrl]);
 
   useEffect(() => {
+    let timeCompleted =
+      sectionCompletedTimeData[currentSectionIdRef.current] || 0;
+    let offset = sectionOffsetMapData[currentSectionIdRef.current] || 62.55;
     const video = videoRef.current;
     if (!video) return;
     video.currentTime = timeCompleted;
@@ -72,17 +79,16 @@ const VideoPlayer = (props) => {
       }
 
       if (
-        (currentTime > 0 &&
-          currentTime % 10 === 0 &&
-          currentTime !== lastTarckedTime) ||
-        currentTime === duration
+        currentTime > 0 &&
+        currentTime % 10 === 0 &&
+        currentTime !== lastTarckedTime
       ) {
         const progressPercentage = (currentTime / duration) * 100;
         const updated_offset =
           circumference - (progressPercentage / 100) * circumference;
         if (updated_offset < 62.55 && offset > updated_offset) {
           circle.style.strokeDashoffset = updated_offset;
-          setOffset(updated_offset);
+          offset = updated_offset;
           updateProgress(currentTime, progressPercentage, updated_offset);
         }
         lastTarckedTime = currentTime;
@@ -106,9 +112,21 @@ const VideoPlayer = (props) => {
       video.removeEventListener("timeupdate", handleTimeUpdate);
       video.removeEventListener("ended", handleVideoEnd);
     };
-  }, [props.videoUrl, timeCompleted]);
+  }, [props.videoUrl]);
 
   const updateProgress = (currentTime, progressPercentage, offset) => {
+    dispatch(
+      updateCourseDetails({
+        SECTION_OFFSET: {
+          ...courseDetails.SECTION_OFFSET,
+          [currentSectionIdRef.current]: offset,
+        },
+        SECTION_COMPLETED_TIME: {
+          ...courseDetails.SECTION_COMPLETED_TIME,
+          [currentSectionIdRef.current]: currentTime,
+        },
+      })
+    );
     const data = {
       content_type: currentTocTypeRef.current,
       section_id: currentSectionIdRef.current,
@@ -127,14 +145,6 @@ const VideoPlayer = (props) => {
     };
     axios.post(USER_ACTIVITY_URL, data);
   };
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (video) {
-      video.src = props.videoUrl;
-      video.load();
-    }
-  }, [props.videoUrl]);
 
   return (
     <div className="video-container">

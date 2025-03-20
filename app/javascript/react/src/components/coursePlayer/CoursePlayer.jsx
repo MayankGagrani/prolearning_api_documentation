@@ -3,10 +3,11 @@ import CourseToc from "./CourseToc";
 import { CONTENT_URL } from "../../services/APIService";
 import axios from "axios";
 import { Logout } from "../../services/CommonServices";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import VideoPlayer from "./VideoPlayer";
 import { USER_ACTIVITY_URL } from "../../services/APIService";
 import BackNavigate from "./BackNavigate";
+import { updateCourseDetails } from "../../redux";
 
 const CoursePlayer = () => {
   const iframeRef = useRef(null);
@@ -17,11 +18,9 @@ const CoursePlayer = () => {
   );
   const [videoUrl, setVideoUrl] = useState(null);
   const [loading, setLoading] = useState(false); // Loader state
+  const dispatch = useDispatch();
 
-  const sectionOffsetMapData = useSelector(
-    (state) => state.course.COURSE_DETAILS?.SECTION_OFFSET
-  );
-
+  const courseDetails = useSelector((state) => state.course.COURSE_DETAILS);
   const sectionScrollPositionMapData = useSelector(
     (state) => state.course.COURSE_DETAILS?.SECTION_SCROLL_POSITION
   );
@@ -182,6 +181,19 @@ const CoursePlayer = () => {
   };
 
   const UpdateHtmlProgress = (progressPercentage, offset, scrollPosition) => {
+    dispatch(
+      updateCourseDetails({
+        SECTION_OFFSET: {
+          ...courseDetails.SECTION_OFFSET,
+          [currentSectionIdRef.current]: offset,
+        },
+        SECTION_SCROLL_POSITION: {
+          ...courseDetails.SECTION_SCROLL_POSITION,
+          [currentSectionIdRef.current]: scrollPosition,
+        },
+      })
+    );
+
     const data = {
       content_type: currentTocTypeRef.current,
       section_id: currentSectionIdRef.current,

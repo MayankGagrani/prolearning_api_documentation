@@ -22,6 +22,18 @@ const CourseReducer = (state = initialState, action) => {
                 ...state,
                 COURSE_DETAILS: {
                     ...state.COURSE_DETAILS,
+                    SECTION_OFFSET: {
+                        ...state.COURSE_DETAILS.SECTION_OFFSET,
+                        ...(action.payload.SECTION_OFFSET || {}) 
+                    },
+                    SECTION_SCROLL_POSITION: {
+                        ...state.COURSE_DETAILS.SECTION_SCROLL_POSITION,
+                        ...(action.payload.SECTION_SCROLL_POSITION || {})
+                    },
+                    SECTION_COMPLETED_TIME: {
+                        ...state.COURSE_DETAILS.SECTION_COMPLETED_TIME,
+                        ...(action.payload.SECTION_COMPLETED_TIME || {})
+                    },
                     ...action.payload
                 }
             }

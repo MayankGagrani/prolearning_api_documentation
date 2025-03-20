@@ -37,6 +37,7 @@ const MyLibrary = (props) => {
     localStorage.setItem("scoredata", "{}");
     localStorage.setItem("sectionsDataUpdated", null);
     localStorage.removeItem("scoredara");
+    dispatch(setCourseDetails({}));
     fetchBooks();
   }, []);
 
