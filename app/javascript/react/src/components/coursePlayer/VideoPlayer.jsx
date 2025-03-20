@@ -75,7 +75,9 @@ const VideoPlayer = (props) => {
         currentTime = lastTime;
         video.currentTime = currentTime;
       } else {
-        lastTime = currentTime;
+        if(currentTime >lastTime) {
+          lastTime = currentTime;
+        }       
       }
 
       if (
