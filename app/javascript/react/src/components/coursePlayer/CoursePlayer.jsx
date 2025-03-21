@@ -61,6 +61,7 @@ const CoursePlayer = () => {
           // Hide loader once the response is received
           if (response.status === 200) {
             const iframe = document.getElementById("content-iframe-course");
+            iframe.onload = null;
             const responseUrl = response.config.url;
             iframe.src = responseUrl;
 

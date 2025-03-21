@@ -482,7 +482,6 @@ var API_1484_11 = new (function () {
       document.getElementById("loading").style.display = "none";
       document.getElementById("error").style.display = "none";
       document.getElementById("content-iframe-course").style.display = "none";
-      clearLocalStorage();
       return "true";
     } else {
       this.Server.lastError = "301";
