@@ -13,6 +13,7 @@ const MyLibrary = (props) => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [loading, setloading] = useState(false);
+  const NAVIGATON_SOURCE = "/my-library";
 
   const fetchBooks = async () => {
     setloading(true);
@@ -90,6 +91,7 @@ const MyLibrary = (props) => {
             OID: data.oid || "",
             CID: data.cid || "",
             SECTIONS: sections || [],
+            NAVIGATON_SOURCE: NAVIGATON_SOURCE || "",
             COURSE_TYPE: data.reader || "",
             CURRENT_FILE_PATH: data.course_details.toc[0]?.content || "",
             CURRENT_TYPE: data.course_details.toc[0]?.type || "",

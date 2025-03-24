@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import WelcomeBanner from "../layouts/WelcomeBanner";
 import Recommended from "../layouts/Recommended";
+import MyProgress from "../layouts/MyProgress";
 import NeedHelp from "../layouts/NeedHelp";
 
 const Home = () => {
@@ -18,7 +19,8 @@ const Home = () => {
       {!loading ? (
         <>
           <WelcomeBanner />
-          <Recommended />
+          <MyProgress />
+          <Recommended /> 
           <NeedHelp />
         </>
       ) : (

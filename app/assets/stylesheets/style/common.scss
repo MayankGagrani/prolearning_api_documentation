@@ -807,3 +807,68 @@
   background-color: #048a04;
   transition: var(--bs-progress-bar-transition);
 }
+
+.my-progress {
+  margin-bottom: 35px;
+}
+
+.my-progress-card {
+  background-color: white;
+  border-radius: 8px;
+  padding: 20px 16px;
+  min-height: 215px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0px 0px 16px 0px #00000014;
+  margin-right: 10px;
+  margin-left: 10px;
+}
+.my-progress .my-progress-card p {
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 400;
+}
+
+.my-progress .my-progress-card span {
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.Progress {
+  display: inline-block;
+}
+
+.btn-view-details {
+  border: 2px solid #007fad;
+  border-radius: 4px;
+  font-size: 16px;
+  padding: 6px 19px 6px 19px;
+  color: #007fad;
+  height: 40px;
+  background: transparent;
+}
+
+.btn-resume {
+  border-radius: 4px;
+  font-size: 14px;
+  padding: 6px 24px 6px 24px;
+  background-color: #007fad;
+  color: white;
+  height: 40px;
+  border: none;
+}
+
+.empty-activity-message {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 20vh;
+  text-align: center;
+  font-size: 1.5rem;
+  color: #555;
+  margin-top: -8vh;
+}

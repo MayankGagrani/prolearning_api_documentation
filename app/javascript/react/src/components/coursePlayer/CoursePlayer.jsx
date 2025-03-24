@@ -297,40 +297,41 @@ const CoursePlayer = () => {
                 </div>
               )}
 
-              {videoUrl && (
+              {videoUrl ? (
                 <VideoPlayer
                   videoUrl={videoUrl}
                   currentTocType={currentTocTypeRef.current}
                   currentSectionId={currentSectionIdRef.current}
                 />
-              )}
-              <>
-                <iframe
-                  ref={iframeRef}
-                  id="content-iframe-course"
-                  style={{
-                    width: "100%",
-                    height: "100%",
-                  }}
-                  src=""
-                />
+              ) : (
+                <>
+                  <iframe
+                    ref={iframeRef}
+                    id="content-iframe-course"
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                    }}
+                    src=""
+                  />
 
-                <div
-                  id="scormdebug"
-                  style={{
-                    width: "50%",
-                    height: "50%",
-                    position: "absolute",
-                    display: "none",
-                    top: "0",
-                    left: "0",
-                    overflowX: "scroll",
-                    border: "1px solid black",
-                  }}
-                >
-                  DEBUG
-                </div>
-              </>
+                  <div
+                    id="scormdebug"
+                    style={{
+                      width: "50%",
+                      height: "50%",
+                      position: "absolute",
+                      display: "none",
+                      top: "0",
+                      left: "0",
+                      overflowX: "scroll",
+                      border: "1px solid black",
+                    }}
+                  >
+                    DEBUG
+                  </div>
+                </>
+              )}
             </div>
           </div>
         </div>
