@@ -264,6 +264,8 @@ function fetchAdditionalData() {
       if (progress.extra_activities?.raw_score !== undefined) {
         API.Server.data["cmi.core.lesson_location"] =
           progress.extra_activities?.raw_score; // Replace with actual keys
+        API.Server.data["cmi.suspend_data"] =
+          progress.extra_activities?.suspendData;
         API.LMSGetValue();
 
         API_1484_11.Server.data["cmi.location"] =
@@ -794,28 +796,37 @@ var API = new (function () {
       if (maxscore == null || maxscore == undefined || maxscore === "") {
         maxscore = 0;
       }
-
-      var complitionStatus = this.Server.data["cmi.core.lesson_status"];
+      var suspendData = this.Server.data["cmi.suspend_data"];
       if (
-        complitionStatus == null ||
-        complitionStatus == undefined ||
-        complitionStatus === ""
+        suspendData == null ||
+        suspendData == undefined ||
+        suspendData === ""
       ) {
-        complitionStatus = 0;
+        suspendData = 0;
+      }
+
+      var completionStatus = this.Server.data["cmi.core.lesson_status"];
+      if (
+        completionStatus == null ||
+        completionStatus == undefined ||
+        completionStatus === ""
+      ) {
+        completionStatus = "in-progress";
       }
       // Prepare the extra data
       var extraData = {
         raw_score: score,
-        watched_percentage: 80, // replace with actual value as needed
+        watched_percentage: maxscore,
+        suspendData: suspendData, // replace with actual value as needed
       };
 
       // Create the activity data structure
       var activityData = {
-        progress_percentage: complitionStatus, // replace with actual value if needed
-        score_value: score,
-        completion_state: complitionStatus, // or change as appropriate
-        time_spent: 600, // replace with actual time spent
+        progress_percentage: completionStatus === "completed" ? 100 : 0, // replace with actual value if needed
+        completion_state: completionStatus, // or change as appropriate
+        time_spent: maxscore, // replace with actual time spent
         extra_data: extraData,
+        score_value: maxscore,
       };
 
       // Create the payload
@@ -827,42 +838,43 @@ var API = new (function () {
         section_id: sectionId,
         activity_data: activityData,
       };
-
-      // // POST request to the API
-      fetch(`${window.location.origin}/api/v1/user_activities`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-      })
-        .then((response) => {
-          if (!response.ok) {
-            throw new Error(
-              "Network response was not ok " + response.statusText
+      if (data.activity_data.progress_percentage <= 100) {
+        // // POST request to the API
+        fetch(`${window.location.origin}/api/v1/user_activities`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(data),
+        })
+          .then((response) => {
+            if (!response.ok) {
+              throw new Error(
+                "Network response was not ok " + response.statusText
+              );
+            }
+            return response.json();
+          })
+          .then((data) => {
+            logDebug("Successfully posted data: " + JSON.stringify(data));
+          })
+          .catch((error) => {
+            console.error(
+              "There was a problem with the fetch operation: ",
+              error
             );
-          }
-          return response.json();
-        })
-        .then((data) => {
-          logDebug("Successfully posted data: " + JSON.stringify(data));
-        })
-        .catch((error) => {
-          console.error(
-            "There was a problem with the fetch operation: ",
-            error
-          );
-        });
+          });
 
-      VST.Book.getScores(["scorm_1.2"], function (err, d) {
-        // logDebug(
-        //   "OnReportScoresCheck : " +
-        //     JSON.stringify(err) +
-        //     " : " +
-        //     JSON.stringify(d)
-        // );
-      });
-      return true;
+        VST.Book.getScores(["scorm_1.2"], function (err, d) {
+          // logDebug(
+          //   "OnReportScoresCheck : " +
+          //     JSON.stringify(err) +
+          //     " : " +
+          //     JSON.stringify(d)
+          // );
+        });
+        return true;
+      }
     }
   };
 
@@ -1028,6 +1040,5 @@ var API = new (function () {
     };
   })();
 })();
-
 
 var API = API;

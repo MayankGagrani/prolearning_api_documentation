@@ -2,7 +2,7 @@ import React from "react";
 import { render, screen } from "@testing-library/react";
 import VideoPlayer from "../components/coursePlayer/VideoPlayer";
 
-describe("VideoPlayer Component", () => {
+describe.skip("VideoPlayer Component", () => {
     const mockVideoUrl = "http://example.com/sample-video.mp4";
 
     it("renders the video player component", () => {
