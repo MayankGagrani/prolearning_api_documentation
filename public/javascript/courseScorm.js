@@ -97,6 +97,7 @@ function initializeScorm() {
 
     if (typeof VST != "undefined" && typeof VST.Book != "undefined") {
       var a = ["scorm_" + 2004];
+      var a = ["scorm_" + 1.2];
 
       VST.Book.getScores(a, function (err, d) {
         if (!window.scoresloaded) {
@@ -104,8 +105,11 @@ function initializeScorm() {
 
           if (d != null) {
             var scormdata;
+
             for (var i in d) {
               if (d[i] != null && d[i]["location"] == "scorm_" + 2004) {
+                scormdata = JSON.parse(d[i]["metadata"]);
+              } else if (d[i] != null && d[i]["location"] == "scorm_" + 1.2) {
                 scormdata = JSON.parse(d[i]["metadata"]);
               }
             }
@@ -300,6 +304,8 @@ function fetchAdditionalData() {
       if (progress.extra_activities.raw_score !== undefined) {
         API.Server.data["cmi.core.lesson_location"] =
           progress.extra_activities.raw_score; // Replace with actual keys
+        API.Server.data["cmi.core.suspend_data"] =
+          progress.extra_activities.suspendData;
         API.LMSGetValue();
 
         API_1484_11.Server.data["cmi.location"] =
@@ -349,6 +355,7 @@ window.onhashchange = function () {
       basePath + resource.href + item.parameters;
 
     document.getElementById("content-iframe-course").style.display = "block";
+
     fetchAdditionalData();
     // Change the hash part of the URL (without modifying the full URL)
     // window.location.hash = id; // Use only the hash to avoid the origin mismatch
@@ -527,6 +534,7 @@ var API_1484_11 = new (function () {
       ) {
         suspendData = 0;
       }
+
       var completionStatus = this.Server.data["cmi.completion_status"];
       if (
         completionStatus == null ||
@@ -569,7 +577,6 @@ var API_1484_11 = new (function () {
         suspendData: suspendData, // replace with actual value as needed
         offset: completionStatus === "completed" ? 0 : 62.55,
       };
-
       // Create the activity data structure
       var activityData = {
         progress_percentage: completionStatus === "completed" ? 100 : 0, // replace with actual value if needed
@@ -758,7 +765,7 @@ var API = new (function () {
     this.lastError = "0";
     this.isInitialized = "false";
     this.data = {
-      "cmi.core.lesson_status": "incomplete", // Lesson status
+      "cmi.core.lesson_status": "", // Lesson status
       "cmi.core.score.raw": "", // Raw score
       "cmi.core.score.max": "", // Max score
       "cmi.core.lesson_location": "",
@@ -768,6 +775,7 @@ var API = new (function () {
       "cmi.core.entry": "ab-initio", // resume or ab-initio
       "cmi.core.mode": "normal", // normal, review, browse
       "cmi.core.exit": "", // time-out, suspend, logout
+      "cmi.objectives.n.status": "", // Objective status
     };
   })();
 
@@ -836,7 +844,7 @@ var API = new (function () {
         VST.Book.reportScores(data);
       }
 
-      //document.getElementById("scormframe").src = "done.html";
+      // document.getElementById("content-iframe-course").src = "done.html";
 
       //   document.getElementById("done").style.display = "block";
       //   document.getElementById("loading").style.display = "none";
@@ -867,8 +875,8 @@ var API = new (function () {
 
   this.LMSCommit = function () {
     const sectionId = localStorage.getItem("sections_id");
-
-    if (typeof VST != "undefined") {
+    const type = localStorage.getItem("type");
+    if (type === "scorm") {
       var score = this.Server.data["cmi.core.lesson_location"];
       if (score == null || score == undefined || score === "") {
         score = 0;
@@ -877,21 +885,65 @@ var API = new (function () {
       if (maxscore == null || maxscore == undefined || maxscore === "") {
         maxscore = 0;
       }
+      var suspendData = this.Server.data["cmi.core.suspend_data"];
+      if (
+        suspendData == null ||
+        suspendData == undefined ||
+        suspendData === ""
+      ) {
+        suspendData = 0;
+      }
+      var completionStatus = this.Server.data["cmi.core.lesson_status"];
+      if (
+        completionStatus == null ||
+        completionStatus == undefined ||
+        completionStatus === ""
+      ) {
+        completionStatus = "in-progress";
+      }
+
+      if (completionStatus === "completed" || completionStatus === "passed") {
+        const type = localStorage.getItem("type");
+        if (type === "scorm") {
+          const circle = document.getElementById(
+            `circle-progress-${sectionId}`
+          );
+          const statusIcon = document.getElementById(`image-${sectionId}`); // Get the img element with the specific item id
+          const circleWrapper = document.getElementById(
+            `circle-container-${sectionId}`
+          );
+          circle.style.transition = "none";
+          if (statusIcon) {
+            statusIcon.classList.remove("completed");
+            statusIcon.classList.add("Progress");
+            circleWrapper.classList.remove("circle-container");
+            circleWrapper.classList.add("completed");
+          }
+          let sectionOffsetMap =
+            JSON.parse(localStorage.getItem("sectionOffsetMap")) || {};
+          sectionOffsetMap[sectionId] = 0;
+          localStorage.setItem(
+            "sectionOffsetMap",
+            JSON.stringify(sectionOffsetMap)
+          );
+        }
+      }
 
       // Prepare the extra data
       var extraData = {
         raw_score: score,
-        watched_percentage: 80, // replace with actual value as needed
+        watched_percentage: maxscore,
+        suspendData: suspendData, // replace with actual value as needed
         offset: completionStatus === "completed" ? 0 : 62.55,
       };
 
       // Create the activity data structure
       var activityData = {
-        progress_percentage: 75.5, // replace with actual value if needed
-        score_value: score,
-        completion_state: "incomplete", // or change as appropriate
-        time_spent: 600, // replace with actual time spent
+        progress_percentage: completionStatus === "completed" ? 100 : 0, // replace with actual value if needed
+        completion_state: completionStatus, // or change as appropriate
+        time_spent: maxscore, // replace with actual time spent
         extra_data: extraData,
+        score_value: maxscore,
       };
 
       // Create the payload
@@ -903,32 +955,33 @@ var API = new (function () {
         section_id: sectionId,
         activity_data: activityData,
       };
-
-      // POST request to the API
-      fetch(`${window.location.origin}/api/v1/user_activities`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-      })
-        .then((response) => {
-          if (!response.ok) {
-            throw new Error(
-              "Network response was not ok " + response.statusText
+      if (data.activity_data.progress_percentage <= 100) {
+        // POST request to the API
+        fetch(`${window.location.origin}/api/v1/user_activities`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(data),
+        })
+          .then((response) => {
+            if (!response.ok) {
+              throw new Error(
+                "Network response was not ok " + response.statusText
+              );
+            }
+            return response.json();
+          })
+          .then((data) => {
+            logDebug("Successfully posted data: " + JSON.stringify(data));
+          })
+          .catch((error) => {
+            console.error(
+              "There was a problem with the fetch operation: ",
+              error
             );
-          }
-          return response.json();
-        })
-        .then((data) => {
-          logDebug("Successfully posted data: " + JSON.stringify(data));
-        })
-        .catch((error) => {
-          console.error(
-            "There was a problem with the fetch operation: ",
-            error
-          );
-        });
+          });
+      }
 
       VST.Book.getScores(["scorm_1.2"], function (err, d) {
         // logDebug(
@@ -1083,7 +1136,6 @@ var API = new (function () {
       if (Math.floor(secs) < 10) {
         secs = "0" + secs.toString();
       }
-      
 
       mins = parseInt(sFirst[1], 10) + parseInt(sSecond[1], 10) + change; //Minutes
       change = Math.floor(mins / 60);
