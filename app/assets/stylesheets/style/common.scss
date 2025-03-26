@@ -689,6 +689,7 @@
   width: 0%;
   height: 100vh;
   visibility: hidden;
+  display: none;
   transform: translateX(-100%); /* TOC slides in */
   transition: visibility 0.1s ease, transform 0.1s ease;
 }
