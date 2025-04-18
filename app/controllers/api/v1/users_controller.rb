@@ -5,22 +5,28 @@ module Api
 
       before_action :validate_user_activities, only: [ :overall_progress ]
 
+      # @summary User login api
+      # @request_body The user to be created [!User]
+      # @response User not found by the provided Id(404) [Hash{message: String}]
       def login
         user_details = fetch_or_save_user_details(@current_user)
         render json: { user: user_details, message: I18n.t("user.login_success") }, status: :ok
       end
 
+      # @summary Refresh user activity
       def refresh_user_activity
         @current_user.user_activities.destroy_all
         render json: { message: I18n.t("user_activities.activity_refreshed") }, status: :ok
       end
 
+      # @summary Refresh user license
       def refresh_user_license_cache
         Rails.cache.delete(@current_user.last_activation_date_cache_key)
         Rails.cache.delete(@current_user.license_cache_key)
         render json: { message: I18n.t("licenses.refresh_cache") }, status: :ok
       end
 
+      # @summary Get overall progress
       def overall_progress
         service = UserActivities::UserActivityService.new(@current_user)
         progress_percentage = service.overall_progress

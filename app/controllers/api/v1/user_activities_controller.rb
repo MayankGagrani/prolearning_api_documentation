@@ -4,6 +4,38 @@ module Api
       before_action :set_section, only: [ :create, :section_progress ]
       before_action :validate_user_activities, only: [ :section_progress ]
 
+      # @summary Create User activity
+      # @request_body_example user activity [Hash] {"content_type": "scorm", "section_id": 1}
+      # @request_body_example user activity [Hash]
+      #  {
+      #      "content_type": "scorm",
+      #       "section_id": 1,
+      #       "activity_data": {
+      #         "progress_percentage": 75.5,
+      #         "score_value": 85.0,
+      #         "completion_state": "incomplete",
+      #         "time_spent": 600,
+      #         "extra_data": {
+      #          "raw_score": 85.0,
+      #          "watched_percentage": 80
+      #         }
+      #     }
+      #   }
+      # @request_body User Activity to be created
+      #   [
+      #     !Hash{
+      #         user_id: Integer,
+      #         section_id: Integer,
+      #         progress_percentage: Float,
+      #         score_value: Float,
+      #         completion_state: String,
+      #         time_spent_seconds: Integer,
+      #         extra_data: Hash{
+      #            raw_score: Integer,
+      #            watched_percentage: Integer
+      #          }  
+      #     }
+      #   ]
       def create
         service = UserActivities::UserActivityService.new(@current_user)
         @user_activity = service.find_or_initialize_by_section(params[:section_id])
@@ -22,6 +54,7 @@ module Api
         end
       end
 
+     # @summary Get Progress using section Id
       def section_progress
         service = UserActivities::UserActivityService.new(@current_user)
         user_activity = service.activities_by_section(@section.id)

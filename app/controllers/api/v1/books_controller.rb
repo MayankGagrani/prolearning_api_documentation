@@ -4,6 +4,7 @@ module Api
       before_action :set_book, only: [ :show, :fetch_content_metadata, :fetch_content_metadata_with_progress, :book_progress ]
       before_action :validate_user_activities, only: [ :book_progress ]
 
+      # @summary Fetch all books
       def index
         begin
           @user_licensed_books = fetch_licensed_books
@@ -36,12 +37,15 @@ module Api
         end
       end
 
+     # @summary Get book by vbid
+     # @response_example Id not exists (404) [{success: "false", message: "Nothing found with the provided ID." }]
       def show
         render json: @book, serializer: BookSerializer
       end
 
+      # @summary Search books by vbid or title
       def search
-        return render json: { error: I18n.t("book.search_blank") }, status: :bad_request if params[:search].blank?
+        return render json: { error: I18n.t("book.book_not_found") }, status: :bad_request if params[:search].blank?
         books = Book.where("vbid LIKE ? OR title LIKE ?", "%#{params[:search]}%", "%#{params[:search]}%").distinct
         if books.any?
           render json: books, each_serializer: BookSerializer
@@ -66,6 +70,7 @@ module Api
         end
       end
 
+      # @summary Get content using vbid
       def fetch_content_metadata
         # Code to fetch metadata/package json for a specific book
         begin
@@ -76,6 +81,7 @@ module Api
         end
       end
 
+      # @summary Get content with progress   using vbid
       def fetch_content_metadata_with_progress
         # Code to fetch metadata/package json for a specific book with progress
         begin
@@ -112,6 +118,7 @@ module Api
         head :ok
       end
 
+      # @summary Get progress of books by vbid
       def book_progress
         service = UserActivities::UserActivityService.new(@current_user)
         book_progress = service.calculate_book_progress(@book)

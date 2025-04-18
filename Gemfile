@@ -84,3 +84,4 @@ group :test do
   gem "mail"
   gem "report_builder", "~> 0.1.1"
 end
+gem 'oas_rails'
